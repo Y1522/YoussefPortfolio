@@ -1,0 +1,52 @@
+<svg width="1200" height="72" viewBox="0 0 1200 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="marqueeClip">
+      <rect width="1200" height="72" rx="14"/>
+    </clipPath>
+    <linearGradient id="fadeLeft" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#050816"/>
+      <stop offset="100%" stop-color="#050816" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="fadeRight" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#050816" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#050816"/>
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#marqueeClip)">
+    <rect width="1200" height="72" rx="14" fill="#070c20" stroke="#94a3ff" stroke-opacity="0.16"/>
+
+    <g font-family="'Cascadia Code', 'Fira Code', monospace" font-size="14" font-weight="600">
+      <g>
+        <animateTransform attributeName="transform" type="translate" from="0 0" to="-1280 0" dur="22s" repeatCount="indefinite"/>
+        <!-- Copy 1 -->
+        <g transform="translate(20, 18)">
+          <rect x="0" y="0" width="110" height="36" rx="10" fill="#131a3a" stroke="#00abfa" stroke-opacity="0.4"/><text x="55" y="23" text-anchor="middle" fill="#7fd8ff">Python</text>
+          <rect x="128" y="0" width="108" height="36" rx="10" fill="#131a3a" stroke="#915eff" stroke-opacity="0.4"/><text x="182" y="23" text-anchor="middle" fill="#cbb2ff">React 18</text>
+          <rect x="254" y="0" width="116" height="36" rx="10" fill="#131a3a" stroke="#2dd4bf" stroke-opacity="0.4"/><text x="312" y="23" text-anchor="middle" fill="#7af0df">Three.js</text>
+          <rect x="388" y="0" width="140" height="36" rx="10" fill="#131a3a" stroke="#5b8cff" stroke-opacity="0.4"/><text x="458" y="23" text-anchor="middle" fill="#b4ccff">Framer Motion</text>
+          <rect x="546" y="0" width="116" height="36" rx="10" fill="#131a3a" stroke="#00abfa" stroke-opacity="0.4"/><text x="604" y="23" text-anchor="middle" fill="#7fd8ff">JavaScript</text>
+          <rect x="680" y="0" width="118" height="36" rx="10" fill="#131a3a" stroke="#915eff" stroke-opacity="0.4"/><text x="739" y="23" text-anchor="middle" fill="#cbb2ff">AI &amp; ML</text>
+          <rect x="816" y="0" width="136" height="36" rx="10" fill="#131a3a" stroke="#2dd4bf" stroke-opacity="0.4"/><text x="884" y="23" text-anchor="middle" fill="#7af0df">Hadoop / Spark</text>
+          <rect x="970" y="0" width="128" height="36" rx="10" fill="#131a3a" stroke="#5b8cff" stroke-opacity="0.4"/><text x="1034" y="23" text-anchor="middle" fill="#b4ccff">C++ Arduino</text>
+          <rect x="1116" y="0" width="144" height="36" rx="10" fill="#131a3a" stroke="#915eff" stroke-opacity="0.4"/><text x="1188" y="23" text-anchor="middle" fill="#cbb2ff">Git &amp; GitHub</text>
+        </g>
+        <!-- Copy 2 for seamless loop -->
+        <g transform="translate(1300, 18)">
+          <rect x="0" y="0" width="110" height="36" rx="10" fill="#131a3a" stroke="#00abfa" stroke-opacity="0.4"/><text x="55" y="23" text-anchor="middle" fill="#7fd8ff">Python</text>
+          <rect x="128" y="0" width="108" height="36" rx="10" fill="#131a3a" stroke="#915eff" stroke-opacity="0.4"/><text x="182" y="23" text-anchor="middle" fill="#cbb2ff">React 18</text>
+          <rect x="254" y="0" width="116" height="36" rx="10" fill="#131a3a" stroke="#2dd4bf" stroke-opacity="0.4"/><text x="312" y="23" text-anchor="middle" fill="#7af0df">Three.js</text>
+          <rect x="388" y="0" width="140" height="36" rx="10" fill="#131a3a" stroke="#5b8cff" stroke-opacity="0.4"/><text x="458" y="23" text-anchor="middle" fill="#b4ccff">Framer Motion</text>
+          <rect x="546" y="0" width="116" height="36" rx="10" fill="#131a3a" stroke="#00abfa" stroke-opacity="0.4"/><text x="604" y="23" text-anchor="middle" fill="#7fd8ff">JavaScript</text>
+          <rect x="680" y="0" width="118" height="36" rx="10" fill="#131a3a" stroke="#915eff" stroke-opacity="0.4"/><text x="739" y="23" text-anchor="middle" fill="#cbb2ff">AI &amp; ML</text>
+          <rect x="816" y="0" width="136" height="36" rx="10" fill="#131a3a" stroke="#2dd4bf" stroke-opacity="0.4"/><text x="884" y="23" text-anchor="middle" fill="#7af0df">Hadoop / Spark</text>
+          <rect x="970" y="0" width="128" height="36" rx="10" fill="#131a3a" stroke="#5b8cff" stroke-opacity="0.4"/><text x="1034" y="23" text-anchor="middle" fill="#b4ccff">C++ Arduino</text>
+          <rect x="1116" y="0" width="144" height="36" rx="10" fill="#131a3a" stroke="#915eff" stroke-opacity="0.4"/><text x="1188" y="23" text-anchor="middle" fill="#cbb2ff">Git &amp; GitHub</text>
+        </g>
+      </g>
+    </g>
+
+    <rect x="0" y="0" width="90" height="72" fill="url(#fadeLeft)"/>
+    <rect x="1110" y="0" width="90" height="72" fill="url(#fadeRight)"/>
+  </g>
+</svg>

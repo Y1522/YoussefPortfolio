@@ -1,302 +1,202 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import styled, { keyframes } from 'styled-components';
 
 const fadeOut = keyframes`
   from { opacity: 1; }
-  to { opacity: 0; visibility: hidden; }
+  to { opacity: 0; visibility: hidden; pointer-events: none; }
 `;
 
-const float = keyframes`
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-20px); }
+const spin = keyframes`
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 `;
 
-const pulse = keyframes`
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.05); }
+const pulseRing = keyframes`
+  0%, 100% { transform: scale(0.95); opacity: 0.45; }
+  50% { transform: scale(1.08); opacity: 0.9; }
 `;
 
-const glowEffect = keyframes`
-  0%, 100% { box-shadow: 0 0 5px rgba(145, 94, 255, 0.5); }
-  50% { box-shadow: 0 0 20px rgba(145, 94, 255, 0.8); }
-`;
-
-// Add star twinkle and movement animation
-const starAnimation = keyframes`
-  0% {
-    transform: translateY(0) rotate(0deg);
-    opacity: 0.6;
-  }
-  50% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(-15px) rotate(360deg);
-    opacity: 0.6;
-  }
+const twinkle = keyframes`
+  0%, 100% { opacity: 0.25; transform: scale(0.8); }
+  50% { opacity: 0.95; transform: scale(1.2); }
 `;
 
 const LoadingContainer = styled.div`
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: ${props => props.backgroundColor || '#0a1029'};
+  inset: 0;
+  background: ${(props) => props.$bg || '#050816'};
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   z-index: 9999;
-  animation: ${fadeOut} 1s ease-in-out forwards;
-  animation-delay: 2s;
+  animation: ${fadeOut} 0.55s ease-in-out forwards;
+  animation-delay: 1.25s;
   overflow: hidden;
 `;
 
-const BackgroundStars = styled.div`
+const StarField = styled.div`
   position: absolute;
-  width: 100%;
-  height: 100%;
+  inset: 0;
   overflow: hidden;
 `;
 
-const Star = styled.div`
+const Star = styled.span`
   position: absolute;
-  background: white;
+  background: #ffffff;
   border-radius: 50%;
-  width: ${props => props.size}px;
-  height: ${props => props.size}px;
-  top: ${props => props.top}%;
-  left: ${props => props.left}%;
-  opacity: ${props => props.opacity};
-  animation: ${starAnimation} ${props => props.duration}s ease-in-out infinite;
-  box-shadow: 0 0 ${props => props.size * 2}px rgba(255, 255, 255, 0.8);
+  width: ${(props) => props.$size}px;
+  height: ${(props) => props.$size}px;
+  top: ${(props) => props.$top}%;
+  left: ${(props) => props.$left}%;
+  opacity: ${(props) => props.$opacity};
+  animation: ${twinkle} ${(props) => props.$duration}s ease-in-out infinite;
 `;
 
-const LogoContainer = styled.div`
-  margin-bottom: 2rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  animation: ${float} 6s ease-in-out infinite;
+const CoreWrapper = styled.div`
   position: relative;
-  z-index: 2;
+  width: 112px;
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.75rem;
 `;
 
-const Logo = styled.h1`
-  font-size: 3.5rem;
+const OuterRing = styled.div`
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: #915eff;
+  border-right-color: #00abfa;
+  animation: ${spin} 1.2s linear infinite;
+  box-shadow: 0 0 28px rgba(145, 94, 255, 0.3);
+`;
+
+const InnerGlow = styled.div`
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(145, 94, 255, 0.25), rgba(0, 171, 250, 0.08));
+  border: 1px solid rgba(148, 163, 255, 0.22);
+  animation: ${pulseRing} 1.8s ease-in-out infinite;
+`;
+
+const Monogram = styled.span`
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 2rem;
   font-weight: 700;
-  color: white;
-  animation: ${pulse} 2s ease-in-out infinite;
-  
+  background: linear-gradient(120deg, #915eff, #00abfa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  z-index: 1;
+`;
+
+const BrandTitle = styled.h1`
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 700;
+  color: #f4f6ff;
+  margin-bottom: 0.4rem;
+  z-index: 1;
+
   span {
-    background: linear-gradient(90deg, #915eff, #00abfa);
+    background: linear-gradient(120deg, #915eff, #00abfa);
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
   }
 `;
 
-const LoadingText = styled.p`
-  font-size: 1.2rem;
-  color: #aaa;
-  margin-top: 0.5rem;
-  letter-spacing: 2px;
-`;
-
-const spinAnimation = keyframes`
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
-`;
-
-const jumpAnimation = keyframes`
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-15px); }
-`;
-
-const IconContainer = styled.div`
-  display: flex;
-  gap: 15px;
-  margin-top: 20px;
-`;
-
-const TechIcon = styled.div`
-  width: 50px;
-  height: 50px;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 10px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: white;
-  font-size: 24px;
-  font-weight: bold;
-  animation: ${jumpAnimation} ${props => props.delay}s ease-in-out infinite;
-  animation-delay: ${props => props.delay * 0.1}s;
-  box-shadow: 0 0 10px rgba(145, 94, 255, 0.3);
-  transition: all 0.3s ease;
-  
-  &:hover {
-    background: rgba(145, 94, 255, 0.3);
-    transform: scale(1.1);
-  }
-`;
-
-const Spinner = styled.div`
-  width: 60px;
-  height: 60px;
-  border: 4px solid rgba(255, 255, 255, 0.1);
-  border-radius: 50%;
-  border-top: 4px solid #915eff;
-  animation: ${spinAnimation} 1s linear infinite;
+const PhaseLabel = styled.p`
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  color: #a8b2d1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   margin-bottom: 1.5rem;
-  box-shadow: 0 0 10px rgba(145, 94, 255, 0.5);
-  animation: ${spinAnimation} 1s linear infinite, ${glowEffect} 2s ease-in-out infinite;
+  z-index: 1;
 `;
 
-const ProgressContainer = styled.div`
-  width: 250px;
-  position: relative;
-  margin-top: 1.5rem;
-`;
-
-const ProgressBar = styled.div`
-  width: 100%;
-  height: 6px;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 3px;
+const ProgressTrack = styled.div`
+  width: 240px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
   overflow: hidden;
-  position: relative;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-  
-  &::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    height: 100%;
-    width: ${props => props.progress}%;
-    background: linear-gradient(90deg, #915eff, #00abfa);
-    transform-origin: left;
-    transition: width 0.3s ease;
-    box-shadow: 0 0 10px rgba(145, 94, 255, 0.8);
-  }
+  z-index: 1;
 `;
 
-const ProgressText = styled.div`
-  display: flex;
-  justify-content: space-between;
-  margin-top: 8px;
-  font-size: 14px;
-  color: #aaa;
-  
-  span {
-    color: #00abfa;
-    font-weight: bold;
-  }
+const ProgressFill = styled.div`
+  height: 100%;
+  width: ${(props) => props.$progress}%;
+  background: linear-gradient(90deg, #915eff, #5b8cff, #00abfa);
+  border-radius: 999px;
+  transition: width 0.12s linear;
+  box-shadow: 0 0 14px rgba(0, 171, 250, 0.65);
 `;
 
-// Define the default color for consistency with App.js
-const DEFAULT_BG_COLOR = "#0a1029";
-
-const LoadingScreen = ({ backgroundColor = DEFAULT_BG_COLOR }) => {
+const LoadingScreen = ({ backgroundColor = '#050816' }) => {
   const [progress, setProgress] = useState(0);
-  const [loadingPhase, setLoadingPhase] = useState('Initializing...');
-  const [stars, setStars] = useState([]);
-  
+
+  const stars = useMemo(() => (
+    Array.from({ length: 48 }, (_, i) => ({
+      id: i,
+      size: Math.random() * 2.2 + 1,
+      top: Math.random() * 100,
+      left: Math.random() * 100,
+      opacity: Math.random() * 0.6 + 0.25,
+      duration: Math.random() * 3 + 2,
+    }))
+  ), []);
+
   useEffect(() => {
-    // Apply background color to body immediately for smoother transition
-    document.body.style.backgroundColor = backgroundColor;
-    
-    // Generate random stars with faster movement like in the app
-    const generatedStars = [];
-    for (let i = 0; i < 100; i++) { // More stars for a denser look
-      generatedStars.push({
-        id: i,
-        size: Math.random() * 3 + 1,
-        top: Math.random() * 100,
-        left: Math.random() * 100,
-        opacity: Math.random() * 0.7 + 0.3,
-        duration: Math.random() * 8 + 6 // Faster animation duration
-      });
-    }
-    setStars(generatedStars);
-    
-    // Simulate loading progress
-    const loadingSteps = [
-      { phase: 'Initializing...', targetProgress: 20 },
-      { phase: 'Loading assets...', targetProgress: 40 },
-      { phase: 'Preparing flat bear...', targetProgress: 60 },
-      { phase: 'Optimizing UI...', targetProgress: 80 },
-      { phase: 'Final touches...', targetProgress: 100 }
-    ];
-    
-    let currentStep = 0;
-    const progressInterval = setInterval(() => {
-      if (currentStep < loadingSteps.length) {
-        setLoadingPhase(loadingSteps[currentStep].phase);
-        
-        // Animate progress to target
-        const { targetProgress } = loadingSteps[currentStep];
-        const progressAnimation = setInterval(() => {
-          setProgress(prev => {
-            if (prev < targetProgress) {
-              return prev + 1;
-            } else {
-              clearInterval(progressAnimation);
-              currentStep++;
-              return prev;
-            }
-          });
-        }, 30);
-      } else {
-        clearInterval(progressInterval);
-      }
-    }, 500);
-    
-    return () => {
-      clearInterval(progressInterval);
-    };
-  }, [backgroundColor]);
+    const start = Date.now();
+    const total = 1100;
+    const timer = setInterval(() => {
+      const pct = Math.min(100, Math.round(((Date.now() - start) / total) * 100));
+      setProgress(pct);
+      if (pct >= 100) clearInterval(timer);
+    }, 24);
+    return () => clearInterval(timer);
+  }, []);
+
+  const phase =
+    progress < 35 ? 'Initializing Workspace' :
+    progress < 70 ? 'Loading 3D Environment' :
+    progress < 95 ? 'Polishing Interface' :
+    'Ready';
 
   return (
-    <LoadingContainer backgroundColor={backgroundColor}>
-      <BackgroundStars>
-        {stars.map(star => (
-          <Star 
-            key={star.id}
-            size={star.size}
-            top={star.top}
-            left={star.left}
-            opacity={star.opacity}
-            duration={star.duration}
+    <LoadingContainer $bg={backgroundColor} aria-label="Loading portfolio">
+      <StarField>
+        {stars.map((s) => (
+          <Star
+            key={s.id}
+            $size={s.size}
+            $top={s.top}
+            $left={s.left}
+            $opacity={s.opacity}
+            $duration={s.duration}
           />
         ))}
-      </BackgroundStars>
-      
-      <LogoContainer>
-        <Logo>
-          <span>Youssef</span> Portfolio
-        </Logo>
-        <LoadingText>{loadingPhase}</LoadingText>
-        
-        <IconContainer>
-          <TechIcon delay={1.5}>R</TechIcon>
-          <TechIcon delay={2}>Py</TechIcon>
-          <TechIcon delay={2.5}>JS</TechIcon>
-        </IconContainer>
-      </LogoContainer>
-      
-      <Spinner />
-      
-      <ProgressContainer>
-        <ProgressBar progress={progress} />
-        <ProgressText>
-          <div>Loading...</div>
-          <div><span>{progress}%</span></div>
-        </ProgressText>
-      </ProgressContainer>
+      </StarField>
+      <CoreWrapper>
+        <OuterRing />
+        <InnerGlow />
+        <Monogram>YS</Monogram>
+      </CoreWrapper>
+      <BrandTitle>
+        <span>Youssef</span> Sayed
+      </BrandTitle>
+      <PhaseLabel>{phase} · {progress}%</PhaseLabel>
+      <ProgressTrack>
+        <ProgressFill $progress={progress} />
+      </ProgressTrack>
     </LoadingContainer>
   );
 };
 
-export default LoadingScreen; 
+export default LoadingScreen;

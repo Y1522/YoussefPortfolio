@@ -1,107 +1,180 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+:root {
+  --bg-deep: #050816;
+  --bg-elevated: #0b1026;
+  --surface-glass: rgba(13, 19, 44, 0.62);
+  --surface-glass-strong: rgba(11, 16, 38, 0.84);
+  --border-subtle: rgba(148, 163, 255, 0.14);
+  --border-glow: rgba(145, 94, 255, 0.45);
+  --text-primary: #f4f6ff;
+  --text-secondary: #a8b2d1;
+  --text-muted: #7683a8;
+  --accent-violet: #915eff;
+  --accent-cyan: #00abfa;
+  --accent-teal: #2dd4bf;
+  --gradient-brand: linear-gradient(120deg, #915eff 0%, #5b8cff 50%, #00abfa 100%);
+  --gradient-brand-reverse: linear-gradient(120deg, #00abfa 0%, #5b8cff 50%, #915eff 100%);
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --shadow-glass: 0 20px 50px rgba(0, 0, 0, 0.38);
+  --shadow-glow: 0 0 30px rgba(145, 94, 255, 0.28);
+}
 
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: 'Poppins', sans-serif;
+}
+
+html {
   scroll-behavior: smooth;
+  background-color: var(--bg-deep);
 }
 
 body {
-  background: #0f27a0;
-  color: #ffffff;
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: var(--font-body);
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+code, pre, .mono {
+  font-family: var(--font-mono);
+}
+
+::selection {
+  background: rgba(145, 94, 255, 0.4);
+  color: #ffffff;
 }
 
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #050816;
+  background: var(--bg-deep);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #915eff, #00abfa);
-  border-radius: 5px;
+  background: linear-gradient(180deg, var(--accent-violet), var(--accent-cyan));
+  border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #00abfa, #915eff);
+  background: linear-gradient(180deg, var(--accent-cyan), var(--accent-violet));
 }
 
-.glass-effect {
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+.app {
+  position: relative;
+  min-height: 100vh;
+  isolation: isolate;
 }
 
 .canvas-container {
   position: fixed;
+  inset: 0;
   width: 100%;
   height: 100%;
-  z-index: -1;
+  z-index: -2;
+  pointer-events: none;
 }
 
-/* Custom glowing effect for important elements */
+.ambient-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 60% 45% at 15% 15%, rgba(145, 94, 255, 0.16), transparent 65%),
+    radial-gradient(ellipse 50% 40% at 85% 25%, rgba(0, 171, 250, 0.12), transparent 65%),
+    radial-gradient(ellipse 55% 45% at 50% 88%, rgba(91, 140, 255, 0.12), transparent 65%);
+}
+
+.grid-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(148, 163, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 255, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 30%, transparent 100%);
+}
+
+.glass-effect {
+  background: var(--surface-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-glass);
+}
+
 .glow-effect {
-  box-shadow: 0 0 15px rgba(145, 94, 255, 0.5);
-  transition: box-shadow 0.3s ease;
+  box-shadow: 0 10px 30px rgba(145, 94, 255, 0.35);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
 }
 
 .glow-effect:hover {
-  box-shadow: 0 0 25px rgba(145, 94, 255, 0.8);
+  box-shadow: 0 14px 38px rgba(0, 171, 250, 0.42);
 }
 
-/* Text gradient effect */
 .gradient-text {
-  background: linear-gradient(90deg, #915eff, #00abfa);
+  background: var(--gradient-brand);
+  background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  display: inline;
+  animation: shimmerGradient 6s ease-in-out infinite;
 }
 
-/* Section transitions */
-section {
-  transition: transform 0.5s ease, opacity 0.5s ease;
+@keyframes shimmerGradient {
+  0%, 100% { background-position: 0% center; }
+  50% { background-position: 100% center; }
 }
 
-/* Animations for page elements */
 @keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-20px); }
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-14px); }
 }
 
 .float-animation {
   animation: float 6s ease-in-out infinite;
 }
 
-/* Added styles for improved mobile experience */
 @media (max-width: 768px) {
   body {
     font-size: 14px;
   }
-  
+
   .canvas-container {
-    opacity: 0.5;
+    opacity: 0.7;
   }
-  
-  h1 { font-size: 2.5rem !important; }
-  h2 { font-size: 2rem !important; }
-  h3 { font-size: 1.5rem !important; }
-  
+
   section {
-    padding-left: 1rem !important;
-    padding-right: 1rem !important;
-    padding-top: 3rem !important;
+    padding-left: 1.25rem !important;
+    padding-right: 1.25rem !important;
   }
 }
 
-@media (max-width: 480px) {
-  h1 { font-size: 2rem !important; }
-  h2 { font-size: 1.7rem !important; }
-  h3 { font-size: 1.3rem !important; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
