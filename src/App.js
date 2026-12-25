@@ -173,7 +173,16 @@ function App() {
         </div>
 
         <div ref={aboutRef}>
-          <About />
+          <About
+            onNavigate={(target) => {
+              if (target === 'contact') {
+                scrollToSection(contactRef);
+              } else if (['experience', 'projects', 'education', 'skills'].includes(target)) {
+                setResumeTab(target);
+                scrollToSection(resumeRef);
+              }
+            }}
+          />
         </div>
 
         <div ref={resumeRef}>

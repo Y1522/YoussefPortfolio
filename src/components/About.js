@@ -2,15 +2,16 @@ import React, { useState, useEffect, useRef } from 'react';
 import styled, { keyframes } from 'styled-components';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
+import RobotChatbot from './RobotChatbot';
 
 const ROBOT_MESSAGES = [
-  "I'm not scary! 😁",
-  'Go say hi to Beary in the contact section 🐻',
+  "Click me to chat about Youssef! 💬",
+  "Ask me about his projects & skills! 🚀",
+  "Go say hi to Beary in the contact section 🐻",
   "I'm Youssef's coding companion 🤖",
-  'Happy to see you exploring here! 😊',
-  'Ask Youssef about Data Science & AI 📊',
-  'Youssef teaches Robotics & Coding! ⚡',
-  'Scroll down to explore the projects 🚀',
+  "Ask me about his Data Science & AI work 📊",
+  "Want to know about his Robotics roles? ⚡",
+  "Tap me — I answer everything about Youssef! 😊",
 ];
 
 const pulseCore = keyframes`
@@ -176,6 +177,13 @@ const RobotCard = styled(motion.div)`
   justify-content: center;
   padding: 1.5rem;
   perspective: 1200px;
+  cursor: pointer;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+
+  &:hover {
+    border-color: rgba(0, 171, 250, 0.52);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48), 0 0 32px rgba(145, 94, 255, 0.2);
+  }
 
   &::before {
     content: '';
@@ -208,6 +216,25 @@ const StageTag = styled.span`
     border-radius: 50%;
     background: #2dd4bf;
   }
+`;
+
+const ChatPromptBadge = styled.span`
+  position: absolute;
+  top: 1.05rem;
+  right: 1.15rem;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.32rem 0.75rem;
+  border-radius: 999px;
+  background: linear-gradient(120deg, rgba(145, 94, 255, 0.28), rgba(0, 171, 250, 0.22));
+  border: 1px solid rgba(0, 171, 250, 0.45);
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-weight: 600;
+  color: #e6f6ff;
+  box-shadow: 0 4px 14px rgba(0, 171, 250, 0.22);
 `;
 
 const Robot = styled.div`
@@ -464,7 +491,7 @@ const StatLabel = styled.p`
   color: var(--text-secondary);
 `;
 
-const InteractiveRobot = () => {
+const InteractiveRobot = ({ onOpenChat }) => {
   const robotRef = useRef(null);
   const containerRef = useRef(null);
   const isHoveringRef = useRef(false);
@@ -503,19 +530,33 @@ const InteractiveRobot = () => {
     };
   }, []);
 
+  const handleKeyDown = (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      onOpenChat();
+    }
+  };
+
   return (
     <RobotCard
       ref={containerRef}
+      role="button"
+      tabIndex={0}
+      aria-label="Open chat with Robo to ask anything about Youssef"
+      onClick={onOpenChat}
+      onKeyDown={handleKeyDown}
       onMouseEnter={() => { isHoveringRef.current = true; }}
       onMouseLeave={() => { isHoveringRef.current = false; }}
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.5, delay: 0.15 }}
+      whileTap={{ scale: 0.985 }}
     >
       <StageTag>
-        <span /> interactive.bot
+        <span /> robo.chat
       </StageTag>
+      <ChatPromptBadge>💬 Click to chat</ChatPromptBadge>
       <Robot ref={robotRef}>
         <RobotHead>
           <RobotEye className="left" />
@@ -545,7 +586,8 @@ const InteractiveRobot = () => {
   );
 };
 
-const About = () => {
+const About = ({ onNavigate }) => {
+  const [chatOpen, setChatOpen] = useState(false);
   const [ref, inView] = useInView({
     threshold: 0.15,
     triggerOnce: true,
@@ -655,7 +697,7 @@ const About = () => {
             </SkillsContainer>
           </GlassCard>
 
-          <InteractiveRobot />
+          <InteractiveRobot onOpenChat={() => setChatOpen(true)} />
         </AboutGrid>
 
         <FocusGrid>
@@ -689,6 +731,12 @@ const About = () => {
           ))}
         </StatsContainer>
       </ContentContainer>
+
+      <RobotChatbot
+        isOpen={chatOpen}
+        onClose={() => setChatOpen(false)}
+        onNavigate={onNavigate}
+      />
     </AboutSection>
   );
 };
