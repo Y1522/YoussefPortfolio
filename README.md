@@ -1,4 +1,4 @@
-<div align="center">
+﻿<div align="center">
 
 <!-- Animated Cosmic Hero Banner -->
 <img src="./assets/readme/hero-banner.svg" alt="Youssef Sayed — Interactive 3D Portfolio" width="100%" />
@@ -8,19 +8,19 @@
 <!-- Dynamic Badges -->
 <p>
   <a href="https://github.com/Y1522/YoussefPortfolio">
-    <img src="https://img.shields.io/badge/React-18.2-61DAFB?style=for-the-badge&logo=react&logoColor=050816" alt="React" />
+    <img src="./assets/readme/badges/react.svg" alt="React" />
   </a>
   <a href="https://threejs.org/">
-    <img src="https://img.shields.io/badge/Three.js-0.160-915EFF?style=for-the-badge&logo=threedotjs&logoColor=white" alt="Three.js" />
+    <img src="./assets/readme/badges/threejs.svg" alt="Three.js" />
   </a>
   <a href="https://www.framer.com/motion/">
-    <img src="https://img.shields.io/badge/Framer_Motion-10.13-00ABFA?style=for-the-badge&logo=framer&logoColor=white" alt="Framer Motion" />
+    <img src="./assets/readme/badges/framer.svg" alt="Framer Motion" />
   </a>
   <a href="https://styled-components.com/">
-    <img src="https://img.shields.io/badge/Styled_Components-6.0-DB7093?style=for-the-badge&logo=styledcomponents&logoColor=white" alt="Styled Components" />
+    <img src="./assets/readme/badges/styled.svg" alt="Styled Components" />
   </a>
   <a href="https://vercel.com/">
-    <img src="https://img.shields.io/badge/Deploy-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel" />
+    <img src="./assets/readme/badges/vercel.svg" alt="Vercel" />
   </a>
 </p>
 
@@ -225,16 +225,16 @@ YoussefPortfolio/
 <div align="center">
 
 <a href="https://github.com/Y1522">
-  <img src="https://img.shields.io/badge/GitHub-Y1522-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
+  <img src="./assets/readme/badges/github.svg" alt="GitHub" />
 </a>
 <a href="https://www.linkedin.com/in/youssef-sayed-1459362b6?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app">
-  <img src="https://img.shields.io/badge/LinkedIn-Youssef_Sayed-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
+  <img src="./assets/readme/badges/linkedin.svg" alt="LinkedIn" />
 </a>
 <a href="mailto:youssefssayed5@gmail.com">
-  <img src="https://img.shields.io/badge/Email-youssefssayed5%40gmail.com-915EFF?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
+  <img src="./assets/readme/badges/email.svg" alt="Email" />
 </a>
 <a href="https://wa.me/201204385018">
-  <img src="https://img.shields.io/badge/WhatsApp-Chat_Now-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="WhatsApp" />
+  <img src="./assets/readme/badges/whatsapp.svg" alt="WhatsApp" />
 </a>
 
 <br/><br/>
@@ -242,3 +242,4 @@ YoussefPortfolio/
 <sub>Made with ❤️ in Alexandria, Egypt · React · Three.js · Framer Motion</sub>
 
 </div>
+

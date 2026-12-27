@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="185" height="34" viewBox="0 0 185 34" fill="none" role="img" aria-label="WHATSAPP Chat Now">
+  <defs>
+    <linearGradient id="g344689" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#25d366" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0.82"/>
+    </linearGradient>
+    <clipPath id="cg344689">
+      <rect x="0" y="0" width="185" height="34" rx="10"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#cg344689)">
+    <rect width="185" height="34" fill="#0b1128"/>
+    <rect x="110" y="0" width="75" height="34" fill="#2dd4bf" fill-opacity="0.16"/><line x1="110" y1="0" x2="110" y2="34" stroke="#2dd4bf" stroke-opacity="0.32" stroke-width="1"/><text x="147.5" y="21.0" text-anchor="middle" fill="#f1f5f9" font-family="'JetBrains Mono', ui-monospace, 'Segoe UI', monospace" font-size="11" font-weight="600">Chat Now</text>
+    <g transform="translate(12, 9.0) scale(0.6667)">
+      <polygon points="6,4 20,12 6,20" fill="#2dd4bf"/>
+    </g>
+    <text x="36" y="21.0" fill="#e2e8f0" font-family="'Space Grotesk', 'Segoe UI', system-ui, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.45">WHATSAPP</text>
+    <rect x="0.75" y="0.75" width="183.5" height="32.5" rx="9.5" stroke="url(#g344689)" stroke-width="1.3"/>
+  </g>
+</svg>

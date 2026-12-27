@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="34" viewBox="0 0 256 34" fill="none" role="img" aria-label="EMAIL youssefssayed5@gmail.com">
+  <defs>
+    <linearGradient id="g14537" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#915eff" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#a78bfa" stop-opacity="0.82"/>
+    </linearGradient>
+    <clipPath id="cg14537">
+      <rect x="0" y="0" width="256" height="34" rx="10"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#cg14537)">
+    <rect width="256" height="34" fill="#0b1128"/>
+    <rect x="83" y="0" width="173" height="34" fill="#a78bfa" fill-opacity="0.16"/><line x1="83" y1="0" x2="83" y2="34" stroke="#a78bfa" stroke-opacity="0.32" stroke-width="1"/><text x="169.5" y="21.0" text-anchor="middle" fill="#f1f5f9" font-family="'JetBrains Mono', ui-monospace, 'Segoe UI', monospace" font-size="11" font-weight="600">youssefssayed5@gmail.com</text>
+    <g transform="translate(12, 9.0) scale(0.6667)">
+      <rect x="2" y="4" width="20" height="16" rx="3" stroke="#a78bfa" stroke-width="2.1" fill="none"/><path d="M3 6l9 7 9-7" stroke="#a78bfa" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </g>
+    <text x="36" y="21.0" fill="#e2e8f0" font-family="'Space Grotesk', 'Segoe UI', system-ui, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.45">EMAIL</text>
+    <rect x="0.75" y="0.75" width="254.5" height="32.5" rx="9.5" stroke="url(#g14537)" stroke-width="1.3"/>
+  </g>
+</svg>
