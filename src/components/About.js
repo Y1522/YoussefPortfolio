@@ -5,13 +5,13 @@ import { useInView } from 'react-intersection-observer';
 import RobotChatbot from './RobotChatbot';
 
 const ROBOT_MESSAGES = [
-  "Click me to chat about Youssef! 💬",
+  "Click me · EN · مصري · DE 💬",
+  "I answer fast + search the live web! 🌐",
+  "اسألني بالمصري عن يوسف! 🇪🇬",
+  "Frag mich auf Deutsch über Youssef! 🇩🇪",
   "Ask me about his projects & skills! 🚀",
-  "Go say hi to Beary in the contact section 🐻",
-  "I'm Youssef's coding companion 🤖",
-  "Ask me about his Data Science & AI work 📊",
-  "Want to know about his Robotics roles? ⚡",
-  "Tap me — I answer everything about Youssef! 😊",
+  "Go say hi to Beary in Connect 🐻",
+  "Tap me — live GitHub & weather too! ⚡",
 ];
 
 const pulseCore = keyframes`
