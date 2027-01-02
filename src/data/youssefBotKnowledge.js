@@ -114,46 +114,51 @@ export const UI_TEXT = {
   },
 };
 
-export function getWelcomeMessage(lang = 'en') {
+export function getWelcomeMessage(lang = 'en', persona = 'robo') {
+  const isBeary = persona === 'beary';
+  const nameEn = isBeary ? 'Beary' : 'Robo';
+  const nameAr = isBeary ? 'بيري' : 'روبو';
+  const emoji = isBeary ? '🐻' : '🤖';
+
   if (lang === 'ar') {
     return {
-      id: 'welcome-ar',
+      id: `welcome-ar-${persona}`,
       sender: 'bot',
       lang: 'ar',
       source: 'local',
-      text: "أهلاً بيك يا فندم! أنا **روبو**، المساعد الذكي بتاع يوسف 🤖\nبكلمك **مصري** و**إنجليزي** و**ألماني**، وكمان أقدر أدورلك **ع النت** لو احتجت أي معلومة!\n\nاسألني أي حاجة عن يوسف — **دراسته**، **خبراته**، **مشاريعه**، **مهاراته**، أو **التواصل معاه**!",
+      text: `أهلاً بيك يا فندم! أنا **${nameAr}**، المساعد الذكي بتاع يوسف ${emoji}\nبكلمك **مصري** و**إنجليزي** و**ألماني**، وكمان أقدر أدورلك **ع النت** لو احتجت أي معلومة!\n\nاسألني أي حاجة عن **خبرة يوسف المهنية والتطوعية**، **تدريبات BA ICT و NTI**، **كل الـ 15 ريبو ع GitHub**، أو **التواصل معاه**!`,
       actions: [
-        { label: 'شوف المشاريع', type: 'scroll', target: 'projects' },
+        { label: 'شوف الـ 15 مشروع', type: 'scroll', target: 'projects' },
         { label: 'تواصل معاه', type: 'scroll', target: 'contact' },
       ],
-      followUps: ['إيه أقوى مهاراته؟', 'احكيلي عن WeatherPulse', 'Sprichst du Deutsch?'],
+      followUps: ['احكيلي عن تدريب WARC و Spark', 'إيه خبرته المهنية؟', 'Sprichst du Deutsch?'],
     };
   }
   if (lang === 'de') {
     return {
-      id: 'welcome-de',
+      id: `welcome-de-${persona}`,
       sender: 'bot',
       lang: 'de',
       source: 'local',
-      text: "Hallo! Ich bin **Robo**, Youssefs intelligenter Portfolio-Assistent 🤖\nIch spreche **Deutsch**, **Englisch** und **Ägyptisch-Arabisch (مصري)** – und kann bei Bedarf auch live im **Internet** recherchieren!\n\nFrag mich alles über Youssefs **Studium**, **Erfahrung**, **Projekte**, **Skills** oder **Kontakt**!",
+      text: `Hallo! Ich bin **${nameEn}**, Youssefs smarter Portfolio-Assistent ${emoji}\nIch spreche **Deutsch**, **Englisch** und **Ägyptisch-Arabisch (مصري)** – und suche bei Bedarf live im **Internet**!\n\nFrag mich alles über Youssefs **Berufserfahrung**, **Ehrenamt (OREC 2026 Head Judge)**, **Big-Data-Praktika (BA ICT & NTI)**, alle **15 GitHub-Repos** oder **Kontakt**!`,
       actions: [
-        { label: 'Projekte ansehen', type: 'scroll', target: 'projects' },
+        { label: '15 Projekte ansehen', type: 'scroll', target: 'projects' },
         { label: 'Kontakt', type: 'scroll', target: 'contact' },
       ],
-      followUps: ['Was sind seine Top-Skills?', 'Erzähl von WeatherPulse', 'كلمني مصري'],
+      followUps: ['Erzähl vom WARC/Spark-Praktikum', 'Berufserfahrung', 'كلمني مصري'],
     };
   }
   return {
-    id: 'welcome-en',
+    id: `welcome-en-${persona}`,
     sender: 'bot',
     lang: 'en',
     source: 'local',
-    text: "Hey! I'm **Robo**, Youssef's smart portfolio assistant 🤖\nI speak **English**, **Egyptian Arabic (مصري)**, and **German (Deutsch)** — and I can **search the live internet** whenever you need extra info!\n\nAsk me anything about Youssef's **education**, **experience**, **projects**, **skills**, **robotics**, or **contact info**!",
+    text: `Hey! I'm **${nameEn}**, Youssef's smart portfolio assistant ${emoji}\nI speak **English**, **Egyptian Arabic (مصري)**, and **German (Deutsch)** — and I can **search the live internet** whenever you need extra info!\n\nAsk me about Youssef's **Professional & Volunteering roles**, **BA ICT (WARC/Spark) & NTI internships**, all **15 public GitHub repos**, **skills**, or **contact info**!`,
     actions: [
-      { label: 'Explore Projects', type: 'scroll', target: 'projects' },
+      { label: 'Explore 15 Repos', type: 'scroll', target: 'projects' },
       { label: 'Connect', type: 'scroll', target: 'contact' },
     ],
-    followUps: ['Latest GitHub repos', 'كلمني مصري', 'Sprichst du Deutsch?'],
+    followUps: ['Professional experience', 'BA ICT WARC internship', 'كلمني مصري'],
   };
 }
 
@@ -251,33 +256,108 @@ const PROJECTS = [
   },
   {
     id: 'project_portfolio',
-    name: 'Portfolio Website',
+    name: 'YoussefPortfolio',
     category: 'web',
     url: 'https://github.com/Y1522/YoussefPortfolio',
-    tech: ['React', 'Three.js', 'Framer Motion', 'Styled Components', 'CSS3'],
-    keywords: ['portfolio', 'website', 'site', 'بورتفوليو', 'موقع', 'portfolioseite'],
+    tech: ['React', 'Three.js', 'Framer Motion', 'Styled Components', 'JavaScript'],
+    keywords: ['portfolio', 'website', 'site', 'youssefportfolio', 'بورتفوليو', 'موقع', 'portfolioseite'],
     summary: {
-      en: '**Portfolio Website** 🌌\nThis very site — built with **React 18**, **Three.js** (3D starfield & Beary!), **Framer Motion**, and **Styled Components**, featuring glassmorphism, filterable projects, and me (**Robo**)!\n• **Repo:** Y1522/YoussefPortfolio',
-      ar: '**Portfolio Website** 🌌\nالموقع اللي إنت عليه دلوقتي! مبني بـ **React 18**، **Three.js** (النجوم الـ 3D وبيري الدب!)، **Framer Motion**، و **Styled Components** — وفيه تصميم زجاجي مودرن، فلترة للمشاريع، وأنا (**روبو**)!',
-      de: '**Portfolio Website** 🌌\nGenau diese Seite – gebaut mit **React 18**, **Three.js** (3D-Sternenhimmel & Beary!), **Framer Motion** und **Styled Components**, inklusive Glas-Design, filterbaren Projekten und mir (**Robo**)!',
+      en: '**YoussefPortfolio** 🌌\nThis very site — built with **React 18**, **Three.js** (3D starfield & 3D Beary!), **Framer Motion**, and **Styled Components**, featuring live GitHub sync and a multilingual AI assistant.\n• **Live Demo:** https://youssefcv1-1.vercel.app',
+      ar: '**YoussefPortfolio** 🌌\nالموقع اللي إنت عليه دلوقتي! مبني بـ **React 18**، **Three.js** (نجوم 3D وبيري 3D!)، **Framer Motion**، و **Styled Components** — وفيه مزامنة لايف مع GitHub ومساعد AI بيكلمك 3 لغات!\n• **لايف:** https://youssefcv1-1.vercel.app',
+      de: '**YoussefPortfolio** 🌌\nGenau diese Seite – gebaut mit **React 18**, **Three.js** (3D-Sternenhimmel & 3D-Beary!), **Framer Motion** und **Styled Components**, mit Live-GitHub-Sync & mehrsprachiger KI.\n• **Live:** https://youssefcv1-1.vercel.app',
     },
   },
-];
-
-const SKILLS = [
-  { name: 'Python', pct: 95 },
-  { name: 'HTML / CSS', pct: 95 },
-  { name: 'Mindstorm', pct: 90 },
-  { name: 'Git / GitHub', pct: 85 },
-  { name: 'JavaScript', pct: 80 },
-  { name: 'Java', pct: 80 },
-  { name: 'C++ (Arduino)', pct: 80 },
-  { name: 'React & Three.js', pct: 80 },
-  { name: 'Data Structures & Algorithms', pct: 80 },
-  { name: 'Problem Solving', pct: 80 },
-  { name: 'AI & ML', pct: 80 },
-  { name: 'IT', pct: 80 },
-  { name: 'Robotics', pct: 80 },
+  {
+    id: 'project_flight',
+    name: 'Flight-reservation-system-with-GUI-and-DataBase',
+    category: 'systems',
+    url: 'https://github.com/Y1522/Flight-reservation-system-with-GUI-and-DataBase',
+    tech: ['Java', 'GUI', 'Database', 'OOP'],
+    keywords: ['flight', 'reservation', 'booking', 'database', 'طيران', 'حجز', 'جافا', 'flug', 'reservierung'],
+    summary: {
+      en: '**Flight-reservation-system-with-GUI-and-DataBase** ✈️\nA fully functional **Java** flight reservation desktop application with a professional GUI and relational database integration for flights, passengers, and bookings.',
+      ar: '**Flight-reservation-system-with-GUI-and-DataBase** ✈️\nنظام حجز طيران كامل بـ **Java** بواجهة رسومية احترافية وقاعدة بيانات لإدارة الرحلات والركاب والحجوزات.',
+      de: '**Flight-reservation-system-with-GUI-and-DataBase** ✈️\nVoll funktionsfähiges **Java**-Flugbuchungssystem mit GUI und Datenbank-Anbindung für Flüge, Passagiere und Buchungen.',
+    },
+  },
+  {
+    id: 'project_geocentric',
+    name: 'Geocentric-Universe',
+    category: 'web',
+    url: 'https://github.com/Y1522/Geocentric-Universe',
+    tech: ['HTML', 'CSS', 'JavaScript', 'Vercel'],
+    keywords: ['geocentric', 'universe', 'astronomy', 'planet', 'فلك', 'كون', 'universum', 'astronomie'],
+    summary: {
+      en: '**Geocentric-Universe** 🪐\nInteractive astronomical visualization of the universe paired with a small educational game.\n• **Live Demo:** https://geocentric-universe.vercel.app',
+      ar: '**Geocentric-Universe** 🪐\nتصور فلكي تفاعلي للكون مع لعبة تعليمية صغيرة.\n• **لايف:** https://geocentric-universe.vercel.app',
+      de: '**Geocentric-Universe** 🪐\nInteraktive astronomische Visualisierung des Universums mit kleinem Lernspiel.\n• **Live:** https://geocentric-universe.vercel.app',
+    },
+  },
+  {
+    id: 'project_fireworks',
+    name: 'Fireworks',
+    category: 'web',
+    url: 'https://github.com/Y1522/Fireworks',
+    tech: ['JavaScript', 'HTML5 Canvas', 'Physics'],
+    keywords: ['fireworks', 'canvas', 'العاب ناريه', 'feuerwerk'],
+    summary: {
+      en: '**Fireworks** 🎆\nInteractive fireworks display with HTML5 Canvas, realistic physics, and customizable visual effects.\n• **Live Demo:** https://fireworks-delta.vercel.app',
+      ar: '**Fireworks** 🎆\nعرض ألعاب نارية تفاعلي بـ HTML5 Canvas مع فيزياء واقعية وتأثيرات قابلة للتخصيص.\n• **لايف:** https://fireworks-delta.vercel.app',
+      de: '**Fireworks** 🎆\nInteraktives Feuerwerk mit HTML5 Canvas, realistischer Physik und anpassbaren Effekten.\n• **Live:** https://fireworks-delta.vercel.app',
+    },
+  },
+  {
+    id: 'project_pomodoro',
+    name: 'Pomodoro-Timer',
+    category: 'web',
+    url: 'https://github.com/Y1522/Pomodoro-Timer',
+    tech: ['HTML', 'CSS', 'JavaScript'],
+    keywords: ['pomodoro', 'timer', 'focus', 'بومودورو', 'تايمر'],
+    summary: {
+      en: '**Pomodoro-Timer** ⏱️\nFocus & productivity Pomodoro timer web app for structured work and break cycles.\n• **Live Demo:** https://pomodoro-timer-one-snowy.vercel.app',
+      ar: '**Pomodoro-Timer** ⏱️\nتطبيق تايمر بومودورو للتركيز والإنتاجية وتنظيم وقت الشغل والراحة.\n• **لايف:** https://pomodoro-timer-one-snowy.vercel.app',
+      de: '**Pomodoro-Timer** ⏱️\nFokus- und Produktivitäts-App nach der Pomodoro-Technik.\n• **Live:** https://pomodoro-timer-one-snowy.vercel.app',
+    },
+  },
+  {
+    id: 'project_shooting_stars',
+    name: 'Shooting-stars',
+    category: 'web',
+    url: 'https://github.com/Y1522/Shooting-stars',
+    tech: ['CSS', 'HTML', 'Animation'],
+    keywords: ['shooting stars', 'meteors', 'نجوم', 'شهب', 'sternschnuppen'],
+    summary: {
+      en: '**Shooting-stars** 🌠\nInteractive cosmic shooting stars animation experience.\n• **Live Demo:** https://shooting-stars-seven.vercel.app',
+      ar: '**Shooting-stars** 🌠\nتجربة تفاعلية جميلة لنجوم وشهب متحركة في الفضاء.\n• **لايف:** https://shooting-stars-seven.vercel.app',
+      de: '**Shooting-stars** 🌠\nInteraktive Sternschnuppen-Animation.\n• **Live:** https://shooting-stars-seven.vercel.app',
+    },
+  },
+  {
+    id: 'project_pingpong',
+    name: 'Pingpong_Game',
+    category: 'web',
+    url: 'https://github.com/Y1522/Pingpong_Game',
+    tech: ['JavaScript', 'HTML', 'CSS'],
+    keywords: ['pingpong', 'ping pong', 'tennis', 'بينج بونج', 'تنس', 'tischtennis'],
+    summary: {
+      en: '**Pingpong_Game** 🏓\nClassic browser Ping Pong game built with HTML, CSS & JavaScript against a computer opponent.\n• **Live Demo:** https://pingpong-game-gules.vercel.app',
+      ar: '**Pingpong_Game** 🏓\nلعبة بينج بونج كلاسيكية بالمتصفح ضد الكمبيوتر، مبنية بـ HTML و CSS و JavaScript.\n• **لايف:** https://pingpong-game-gules.vercel.app',
+      de: '**Pingpong_Game** 🏓\nKlassisches Ping-Pong-Browserspiel gegen den Computer (HTML, CSS & JS).\n• **Live:** https://pingpong-game-gules.vercel.app',
+    },
+  },
+  {
+    id: 'project_ecommerce',
+    name: 'E-commerce-website',
+    category: 'web',
+    url: 'https://github.com/Y1522/E-commerce-website',
+    tech: ['Web', 'GitHub Fork'],
+    keywords: ['ecommerce', 'e-commerce', 'shop', 'متجر', 'اونلاين شوب', 'onlineshop'],
+    summary: {
+      en: '**E-commerce-website** *(GitHub Fork)* 🛒\nPublic forked repository on Youssef\'s GitHub exploring e-commerce storefront development.',
+      ar: '**E-commerce-website** *(Fork ع GitHub)* 🛒\nريبو عامة متعملها Fork على حساب يوسف لتجربة وتطوير متاجر إلكترونية.',
+      de: '**E-commerce-website** *(GitHub-Fork)* 🛒\nÖffentlicher Fork auf Youssefs GitHub rund um E-Commerce-Webentwicklung.',
+    },
+  },
 ];
 
 // -------- Text Normalization & Fuzzy Matching --------
@@ -323,7 +403,7 @@ const FRANCO_RE =
   /\b(ezay\w*|ezayak|3amel|meen|feen|shoghl\w*|5ebra\w*|khebra\w*|masharee3\w*|mashro3\w*|maharat\w*|ta3leem\w*|tawasol\w*|rakam\w*|bta3\w*|ya3ni|hwa|hya|ana|enta|mosh|3awz|3ayz|awel|a5er|akher|gaw|elgaw|eb7as|dawer|shokran|teslam|salaam|marhaba|habibi|koll|haga|7aga|bardo|kaman|leh|ezzay|tayeb|tammam)\b/i;
 
 const GERMAN_RE =
-  /[äöüß]|\b(hallo|guten|moin|servus|wer|was|wie|wo|wann|warum|kannst|erzaehl\w*|erzahl\w*|ueber|uber|seine[nr]?|sein|projekte[n]?|erfahrung\w*|faehigkeit\w*|fahigkeit\w*|kontakt\w*|ausbildung|studium|studiert|danke|bitte|sprich\w*|deutsch\w*|wetter|suche\w*|recherchier\w*|robotik|aktuell\w*|neueste[nr]?|arbeit\w*|lebenslauf|schule|uni|und|oder|nicht|ich|du|mir|ihm|gibt|zeig\w*|wohin|heute|uhrzeit|datum|tschues\w*|tschus\w*|bis\s+bald)\b/i;
+  /[äöüß]|\b(hallo|guten|moin|servus|wer|was|wie|wo|wann|warum|kannst|erzaehl\w*|erzahl\w*|ueber|uber|seine[nr]?|sein|projekte[n]?|\w*erfahrung\w*|faehigkeit\w*|fahigkeit\w*|kontakt\w*|ausbildung|studium|studiert|danke|bitte|sprich\w*|deutsch\w*|wetter|suche\w*|recherchier\w*|robotik|aktuell\w*|neueste[nr]?|arbeit\w*|lebenslauf|schule|uni|und|oder|nicht|ich|du|mir|ihm|gibt|zeig\w*|wohin|heute|uhrzeit|datum|tschues\w*|tschus\w*|bis\s+bald)\b/i;
 
 const ENGLISH_RE =
   /\b(hi|hello|hey|who|what|where|when|why|how|tell|show|give|search|find|about|projects?|experience|education|contact|email|phone|whatsapp|weather|latest|robotics?|portfolio|thank|thanks|please|speak|english|time|date|summary|pitch|compare|hire|best|highest|many|more|link|tech|stack|built|code)\b/i;
@@ -722,7 +802,7 @@ export function analyzeQuery(rawInput, { langMode = 'auto', currentLang = 'en', 
   }
 
   // 11. General-knowledge web question detector (if clearly NOT asking about Youssef)
-  const aboutYoussef = /\b(youssef|yusef|joseph|his|he|him|robo|beary|portfolio)\b|يوسف|عنه|مشاريعه|مهاراته|خبراته|تعليمه|دراسته|تواصل|روبو|بيري|\b(sein|seine|seinen|seiner|ihm|ihn)\b/i.test(norm);
+  const aboutYoussef = /\b(youssef|yusef|joseph|his|he|him|robo|beary|portfolio|nti|warc|orec|robocup|icom|innov)\b|يوسف|عنه|مشاريعه|مهاراته|خبراته|تعليمه|دراسته|تدريب|تواصل|روبو|بيري|\b(sein|seine|seinen|seiner|ihm|ihn)\b/i.test(norm);
   const isGeneralQuestion =
     /^(what('?s|\s+is|\s+are)|who('?s|\s+is|\s+was|\s+invented|\s+created)|explain|define|how\s+does|how\s+do|why\s+is|meaning\s+of)\b/i.test(norm) ||
     /^(يعني\s+ايه|ايه\s+هو|ايه\s+هي|مين\s+هو|مين\s+هي|اشرحلي|احكيلي\s+عن|قولي\s+عن)/.test(norm) ||
@@ -755,15 +835,14 @@ export function analyzeQuery(rawInput, { langMode = 'auto', currentLang = 'en', 
       id: 'stats',
       keywords: ['how many', 'stats', 'numbers', 'count', 'highest skill', 'strongest', 'top skill', 'كام مشروع', 'كام مهاره', 'احصائيات', 'اقوي مهاره', 'wie viele', 'zahlen', 'staerkste'],
       build: () => {
-        const top = SKILLS.filter((s) => s.pct >= 90).map((s) => `**${s.name}** (${s.pct}%)`).join(', ');
         return {
           text: label(
             lang,
-            `Here are Youssef's verified numbers 📊:\n\n• **+2** Years Experience\n• **20+** Projects Completed (**${PROJECTS.length}** featured here)\n• **${SKILLS.length}+** Technical Skills (Top: ${top})\n• **7** Experience & Volunteering Roles`,
-            `دي أرقام يوسف المظبوطة 📊:\n\n• **+2** سنين خبرة\n• **+20** مشروع منجز (**${PROJECTS.length}** معروضين هنا)\n• **+${SKILLS.length}** مهارة تقنية (أقواهم: ${top})\n• **7** أدوار وخبرة وتطوع`,
-            `Hier sind Youssefs Zahlen im Überblick 📊:\n\n• **+2** Jahre Erfahrung\n• **20+** abgeschlossene Projekte (**${PROJECTS.length}** hier vorgestellt)\n• **${SKILLS.length}+** Skills (Top: ${top})\n• **7** Rollen & Ehrenämter`
+            `Here are Youssef's verified numbers 📊:\n\n• **+2** Years Experience\n• **15** Public GitHub Repos (**8** with live Vercel demos!)\n• **20+** Total Projects Built\n• **3** Professional Roles (2 current, 1 completed) + **4** Volunteering Roles (through 2026)\n• **2** Big Data Internships (**BA ICT Section** & **NTI**)`,
+            `دي أرقام يوسف المظبوطة 📊:\n\n• **+2** سنين خبرة\n• **15** ريبو عامة ع GitHub (**8** ليهم لايف ديمو!)\n• **+20** مشروع إجمالي\n• **3** أدوار مهنية (2 حاليين، 1 منتهي) + **4** أدوار تطوعية (لحد 2026)\n• **تدريبين Big Data** في **BA ICT Section** و **NTI**`,
+            `Hier sind Youssefs Zahlen im Überblick 📊:\n\n• **+2** Jahre Erfahrung\n• **15** öffentliche GitHub-Repos (**8** mit Live-Demo!)\n• **20+** Projekte insgesamt\n• **3** berufliche Rollen (2 aktuell, 1 abgeschlossen) + **4** Ehrenämter (bis 2026)\n• **2** Big-Data-Praktika (**BA ICT Section** & **NTI**)`
           ),
-          actions: [{ label: label(lang, 'View Skills', 'شوف المهارات', 'Skills ansehen'), type: 'scroll', target: 'skills' }],
+          actions: [{ label: label(lang, 'View Projects', 'شوف المشاريع', 'Projekte ansehen'), type: 'scroll', target: 'projects' }],
           followUps: UI_TEXT[lang].quickPrompts.slice(1, 4),
           source: 'local',
         };
@@ -775,32 +854,32 @@ export function analyzeQuery(rawInput, { langMode = 'auto', currentLang = 'en', 
       build: () => ({
         text: label(
           lang,
-          `Youssef has **20+ completed projects**! Here are the **7 featured** here:\n\n• **Data Science:** WeatherPulse-DataScience, cardio-risk-analysis, car-price-prediction-sas\n• **Machine Learning:** AI-vs-Human-Puzzle, housing-price-regression\n• **Web:** Science_Festivity-25 *(mobile-only)*, Portfolio Website\n\nAsk me about any project by name for full details!`,
-          `يوسف عمل **أكتر من 20 مشروع**! ودي الـ **7 مشاريع المميزة** هنا:\n\n• **Data Science:** WeatherPulse-DataScience، cardio-risk-analysis، car-price-prediction-sas\n• **Machine Learning:** AI-vs-Human-Puzzle، housing-price-regression\n• **Web:** Science_Festivity-25 *(موبايل بس)*، Portfolio Website\n\nاسألني على أي مشروع باسمه وهحكيلك تفاصيله!`,
-          `Youssef hat **20+ Projekte** umgesetzt! Das sind die **7 vorgestellten**:\n\n• **Data Science:** WeatherPulse-DataScience, cardio-risk-analysis, car-price-prediction-sas\n• **Machine Learning:** AI-vs-Human-Puzzle, housing-price-regression\n• **Web:** Science_Festivity-25 *(nur mobil)*, Portfolio Website\n\nFrag mich nach einem Projekt für Details!`
+          `ALL **15 public GitHub repos** from **@Y1522** are in the **My Projects** section (with **8 live Vercel demos**!) 🚀\n\n• **Data Science:** WeatherPulse-DataScience, cardio-risk-analysis, car-price-prediction-sas\n• **ML & AI:** AI-vs-Human-Puzzle, housing-price-regression\n• **Systems:** Flight-reservation-system-with-GUI-and-DataBase (Java)\n• **Web & Interactive:** Science_Festivity-25 *(mobile-only)*, YoussefPortfolio, Geocentric-Universe, Fireworks, Pomodoro-Timer, Shooting-stars, Pingpong_Game, E-commerce-website *(fork)*\n• **Profile:** Y1522`,
+          `كل الـ **15 ريبو عامة** على حساب **@Y1522** معروضة في قسم **المشاريع** (وفيها **8 لايف ديمو** شغالين!) 🚀\n\n• **Data Science:** WeatherPulse-DataScience، cardio-risk-analysis، car-price-prediction-sas\n• **ML & AI:** AI-vs-Human-Puzzle، housing-price-regression\n• **Systems:** Flight-reservation-system-with-GUI-and-DataBase (Java)\n• **Web & Interactive:** Science_Festivity-25 *(موبايل بس)*، YoussefPortfolio، Geocentric-Universe، Fireworks، Pomodoro-Timer، Shooting-stars، Pingpong_Game، E-commerce-website *(fork)*\n• **Profile:** Y1522`,
+          `Alle **15 öffentlichen GitHub-Repos** von **@Y1522** sind im Bereich **Projekte** (**8 mit Live-Demo**!) 🚀\n\n• **Data Science:** WeatherPulse-DataScience, cardio-risk-analysis, car-price-prediction-sas\n• **ML & AI:** AI-vs-Human-Puzzle, housing-price-regression\n• **Systems:** Flight-reservation-system-with-GUI-and-DataBase (Java)\n• **Web & Interactive:** Science_Festivity-25 *(nur mobil)*, YoussefPortfolio, Geocentric-Universe, Fireworks, Pomodoro-Timer, Shooting-stars, Pingpong_Game, E-commerce-website *(Fork)*\n• **Profile:** Y1522`
         ),
         actions: [
-          { label: label(lang, 'Explore Projects', 'افتح المشاريع', 'Projekte öffnen'), type: 'scroll', target: 'projects' },
+          { label: label(lang, 'Explore All 15 Repos', 'افتح كل المشاريع', 'Alle 15 Repos'), type: 'scroll', target: 'projects' },
           { label: 'GitHub ↗', type: 'link', url: LINKS.github },
         ],
         followUps: label(
           lang,
-          ['WeatherPulse', 'Science_Festivity-25', 'Latest GitHub repos'],
-          ['احكيلي عن WeatherPulse', 'Science_Festivity-25', 'آخر ريبوز GitHub'],
-          ['WeatherPulse', 'Science_Festivity-25', 'Neueste GitHub-Repos']
+          ['WeatherPulse', 'Flight reservation system', 'Latest GitHub repos'],
+          ['احكيلي عن WeatherPulse', 'نظام حجز الطيران', 'آخر ريبوز GitHub'],
+          ['WeatherPulse', 'Flugbuchungssystem', 'Neueste GitHub-Repos']
         ),
         source: 'local',
       }),
     },
     {
       id: 'education',
-      keywords: ['education', 'educaton', 'study', 'studying', 'university', 'college', 'faculty', 'alexandria university', 'degree', 'student', 'nti', 'big data', 'hadoop', 'spark', 'intern', 'تعليم', 'دراسه', 'جامعه', 'كليه', 'سنه كام', 'تدريب', 'ta3leem', 'ausbildung', 'studium', 'studiert', 'uni', 'hochschule'],
+      keywords: ['education', 'educaton', 'study', 'studying', 'university', 'college', 'faculty', 'alexandria university', 'degree', 'student', 'nti', 'ict', 'warc', 'chunking', 'multilingual', 'big data', 'hadoop', 'spark', 'pyspark', 'hdfs', 'intern', 'تعليم', 'دراسه', 'جامعه', 'كليه', 'سنه كام', 'تدريب', 'وارك', 'سبارك', 'ta3leem', 'ausbildung', 'studium', 'studiert', 'uni', 'hochschule', 'praktikum'],
       build: () => ({
         text: label(
           lang,
-          "Youssef's **Education & Training** 🎓:\n\n• **Alexandria University (2024 – Present)** — Third-year student, **Faculty of Computers and Data Science**. CS fundamentals, algorithms, data structures & web technologies.\n• **NTI (2026 – Present)** — **Big Data Intern**, learning **Hadoop, Spark**, and more.",
-          "تعليم يوسف وتدريبه 🎓:\n\n• **جامعة الإسكندرية (2024 – دلوقتي)** — طالب في **سنة تالتة**، كلية الحاسبات وعلوم البيانات. بيدرس أساسيات علوم الحاسب، الخوارزميات، الـ Data Structures، وتقنيات الويب.\n• **NTI (2026 – دلوقتي)** — **متدرب Big Data**، بيتعلم **Hadoop و Spark** وحاجات تانية.",
-          "Youssefs **Ausbildung & Praktikum** 🎓:\n\n• **Alexandria University (2024 – heute)** – Drittes Studienjahr, **Faculty of Computers and Data Science**. Grundlagen der Informatik, Algorithmen, Datenstrukturen & Webtechnologien.\n• **NTI (2026 – heute)** – **Big-Data-Praktikant**, lernt **Hadoop, Spark** und mehr."
+          "Youssef's **Education & Big Data Internships** 🎓:\n\n• **Alexandria University (2024 – Present)** — Year 3, **Faculty of Computers and Data Science** (CS, algorithms, DSA, ML & web technologies).\n• **Big Data Intern — NTI (2026 – Present)** — Intensive track covering **Apache Hadoop (HDFS, MapReduce)**, **Apache Spark / PySpark**, ETL pipelines, partitioning & distributed analytics.\n• **Big Data Intern — ICT Section, Bibliotheca Alexandrina (2026)** — Multilingual Big Data pipeline processing large-scale **WARC (Web ARChive)** files with **chunking**, parsing, preprocessing & **Apache Spark**!",
+          "تعليم يوسف وتدريبات الـ Big Data 🎓:\n\n• **جامعة الإسكندرية (2024 – دلوقتي)** — سنة تالتة **كلية الحاسبات وعلوم البيانات** (CS، خوارزميات، DSA، ML وويب).\n• **متدرب Big Data — NTI (2026 – دلوقتي)** — بيدرس **Apache Hadoop (HDFS, MapReduce)**، **Apache Spark / PySpark**، تصميم **ETL Pipelines** ومعالجة البيانات الموزعة.\n• **متدرب Big Data — قطاع تكنولوجيا المعلومات (ICT Section)، مكتبة الإسكندرية (2026)** — اشتغل على مشروع ضخم متعدد اللغات لملفات **WARC** باستخدام **Chunking** وتنضيف البيانات وتطبيقات **Apache Spark**!",
+          "Youssefs **Studium & Big-Data-Praktika** 🎓:\n\n• **Alexandria University (2024 – heute)** – 3. Jahr, **Faculty of Computers and Data Science** (Informatik, Algorithmen, DSA, ML & Web).\n• **Big-Data-Praktikant — NTI (2026 – heute)** – **Apache Hadoop (HDFS, MapReduce)**, **Apache Spark / PySpark**, ETL-Pipelines & verteilte Analysen.\n• **Big-Data-Praktikant — ICT Section, Bibliotheca Alexandrina (2026)** – Mehrsprachiges Big-Data-Projekt mit **WARC-Dateien**, **Chunking**, Parsing & **Apache Spark**!"
         ),
         actions: [{ label: label(lang, 'View Education', 'شوف التعليم', 'Ausbildung ansehen'), type: 'scroll', target: 'education' }],
         followUps: UI_TEXT[lang].quickPrompts.slice(3, 6),
@@ -809,13 +888,13 @@ export function analyzeQuery(rawInput, { langMode = 'auto', currentLang = 'en', 
     },
     {
       id: 'robotics',
-      keywords: ['robotics', 'robot', 'innov', 'mindstorm', 'arduino', 'iot', 'judge', 'mrc', 'orec', 'guins', 'robocup', 'fll', 'robofest', 'instructor', 'mentor', 'teach', 'روبوت', 'روبوتات', 'تحكيم', 'تدريس', 'انوف', 'robotik', 'lehrer', 'juror'],
+      keywords: ['robotics', 'robot', 'innov', 'mindstorm', 'arduino', 'iot', 'judge', 'head judge', 'mrc', 'orec', 'football', 'guins', 'robocup', 'fll', 'robofest', 'instructor', 'mentor', 'teach', 'روبوت', 'روبوتات', 'تحكيم', 'حكم', 'تدريس', 'انوف', 'robotik', 'lehrer', 'juror'],
       build: () => ({
         text: label(
           lang,
-          "Youssef's **Robotics & STEM Roles** 🤖:\n\n• **Robotics Instructor @ Innov Academy (2026):** Teaching kids & teens robotics, AI, coding & IoT.\n• **Competition Judge (2025–2026):** **MRC, OREC, Guins Cup & RoboCup**.\n• **Mentor @ BA PSC:** Mentoring **FLL Challenge** and **Robofest** teams.\n• **Skills:** Mindstorm (90%), C++ Arduino (80%), Robotics (80%).",
-          "شغل يوسف في الـ **Robotics والـ STEM** 🤖:\n\n• **مدرب روبوتيكس في Innov Academy (2026):** بيعلم الأطفال والمراهقين روبوتيكس و AI وبرمجة و IoT.\n• **حكم مسابقات (2025–2026):** **MRC و OREC و Guins Cup و RoboCup**.\n• **مينتور في مكتبة الإسكندرية (BA PSC):** بيدرّب فرق **FLL Challenge** و **Robofest**.\n• **مهاراته:** Mindstorm (90%)، C++ Arduino (80%)، Robotics (80%).",
-          "Youssefs **Robotik- & MINT-Rollen** 🤖:\n\n• **Robotik-Trainer @ Innov Academy (2026):** Unterrichtet Kinder & Jugendliche in Robotik, KI, Coding & IoT.\n• **Wettbewerbs-Juror (2025–2026):** **MRC, OREC, Guins Cup & RoboCup**.\n• **Mentor @ BA PSC:** Betreut **FLL Challenge**- und **Robofest**-Teams.\n• **Skills:** Mindstorm (90%), C++ Arduino (80%), Robotik (80%)."
+          "Youssef's **Robotics Roles** 🤖:\n\n• **Head Judge — OREC 2026 (Football Category)** & **Judge** across **MRC, OREC, Guins Cup & RoboCup** (2025–2026, Volunteering).\n• **Robotics Instructor — Innov Academy** *(Part-Time · 2026, 2 months · Completed)* — taught kids & teens robotics, AI, coding & IoT.\n• **Mentor — BA PSC (2023–2026)** — mentored **FLL Challenge** & **Robofest** teams.",
+          "دور يوسف في الـ **Robotics** 🤖:\n\n• **Head Judge — OREC 2026 (فئة الفوتبول)** وكمان **حكم** في **MRC و OREC و Guins Cup و RoboCup** (2025–2026، تطوع).\n• **مدرب روبوتيكس — Innov Academy** *(بارت تايم · 2026 · شهرين، منتهي)* — علّم الطلاب روبوتيكس و AI وبرمجة و IoT.\n• **مينتور — مكتبة الإسكندرية (BA PSC، 2023–2026)** — درّب فرق **FLL Challenge** و **Robofest**.",
+          "Youssefs **Robotik-Rollen** 🤖:\n\n• **Head Judge — OREC 2026 (Football-Kategorie)** & **Juror** bei **MRC, OREC, Guins Cup & RoboCup** (2025–2026, Ehrenamt).\n• **Robotik-Trainer — Innov Academy** *(Teilzeit · 2026 · 2 Monate, abgeschlossen)* – unterrichtete Robotik, KI, Coding & IoT.\n• **Mentor — BA PSC (2023–2026)** – betreute **FLL Challenge**- & **Robofest**-Teams."
         ),
         actions: [{ label: label(lang, 'View Experience', 'شوف الخبرات', 'Erfahrung ansehen'), type: 'scroll', target: 'experience' }],
         source: 'local',
@@ -823,13 +902,13 @@ export function analyzeQuery(rawInput, { langMode = 'auto', currentLang = 'en', 
     },
     {
       id: 'experience',
-      keywords: ['experience', 'exprience', 'experiance', 'work', 'job', 'career', 'roles', 'resume', 'cv', 'volunteer', 'bibliotheca', 'psc', 'icom', 'techne', 'events specialist', 'organizer', 'خبره', 'خبرات', 'شغل', 'وظيفه', 'تطوع', 'مكتبه', 'ايكوم', 'تكني', '5ebra', 'shoghl', 'erfahrung', 'berufserfahrung', 'job', 'karriere', 'lebenslauf', 'ehrenamt'],
+      keywords: ['experience', 'exprience', 'experiance', 'work', 'job', 'career', 'roles', 'resume', 'cv', 'volunteer', 'volunteering', 'professional', 'bibliotheca', 'psc', 'icom', 'techne', 'events specialist', 'organizer', 'خبره', 'خبرات', 'شغل', 'وظيفه', 'تطوع', 'مهني', 'مكتبه', 'ايكوم', 'تكني', '5ebra', 'shoghl', 'erfahrung', 'berufserfahrung', 'job', 'karriere', 'lebenslauf', 'ehrenamt'],
       build: () => ({
         text: label(
           lang,
-          "Youssef has **+2 years experience** across **7 roles & activities** 💼:\n\n• **Events Specialist** — Events & Outreach Unit, BA PSC (2026)\n• **Part Time Organizer** — Icom Group (2026, IT & AV)\n• **Robotics Instructor** — Innov Academy (2026)\n• **Judge** — MRC, OREC, Guins Cup, RoboCup (2025–2026)\n• **IT Volunteer** — Techne Summit Alexandria (2025)\n• **Volunteer** — Bibliotheca Alexandrina: Planetarium Science Center (2023–Present) & Children's Library (2017–Present)",
-          "يوسف عنده **+2 سنين خبرة** في **7 أدوار ومجالات** 💼:\n\n• **Events Specialist** — وحدة الفعاليات، مركز القبة السماوية بمكتبة الإسكندرية (2026)\n• **Part Time Organizer** — Icom Group (2026، تيم IT & AV)\n• **Robotics Instructor** — Innov Academy (2026)\n• **حكم** — MRC، OREC، Guins Cup، RoboCup (2025–2026)\n• **IT Volunteer** — Techne Summit Alexandria (2025)\n• **متطوع** — مكتبة الإسكندرية: مركز القبة السماوية (2023–دلوقتي) ومكتبة الطفل (2017–دلوقتي)",
-          "Youssef bringt **+2 Jahre Erfahrung** aus **7 Rollen & Aktivitäten** mit 💼:\n\n• **Events Specialist** – BA PSC (2026)\n• **Part Time Organizer** – Icom Group (2026, IT & AV)\n• **Robotics Instructor** – Innov Academy (2026)\n• **Juror** – MRC, OREC, Guins Cup, RoboCup (2025–2026)\n• **IT Volunteer** – Techne Summit Alexandria (2025)\n• **Ehrenamtlich** – Bibliotheca Alexandrina: Planetarium Science Center (seit 2023) & Kinderbibliothek (seit 2017)"
+          "**Professional Experience (3 roles):** 💼\n• **Events Specialist — BA PSC** *(Full-Time · 2026–Present)*\n• **IT & AV Organizer — Icom Group** *(Part-Time · 2026–Present)*\n• **Robotics Instructor — Innov Academy** *(Part-Time · 2026, 2 months · Completed)*\n\n**Volunteering Experience (4 roles, through 2026):** 🤝\n• **Head Judge (OREC 2026 Football) & Judge** — MRC, OREC, Guins Cup, RoboCup (2025–2026)\n• **IT Volunteer** — Techne Summit Alexandria (2025)\n• **Planetarium Science Center Volunteer** — BA (2023–2026)\n• **Children's Library Volunteer** — BA (2017–2026)",
+          "**الخبرة المهنية (3 وظائف):** 💼\n• **Events Specialist — BA PSC** *(فول تايم · 2026–دلوقتي)*\n• **IT & AV Organizer — Icom Group** *(بارت تايم · 2026–دلوقتي)*\n• **Robotics Instructor — Innov Academy** *(بارت تايم · 2026 · شهرين، منتهي)*\n\n**الخبرة التطوعية (4 أدوار، لحد 2026):** 🤝\n• **Head Judge (OREC 2026 فوتبول) وحكم** — MRC، OREC، Guins Cup، RoboCup (2025–2026)\n• **IT Volunteer** — Techne Summit Alexandria (2025)\n• **متطوع القبة السماوية** — مكتبة الإسكندرية (2023–2026)\n• **متطوع مكتبة الطفل** — مكتبة الإسكندرية (2017–2026)",
+          "**Berufserfahrung (3 Rollen):** 💼\n• **Events Specialist — BA PSC** *(Vollzeit · seit 2026)*\n• **IT & AV Organizer — Icom Group** *(Teilzeit · seit 2026)*\n• **Robotics Instructor — Innov Academy** *(Teilzeit · 2026, 2 Monate · abgeschlossen)*\n\n**Ehrenamt (4 Rollen, bis 2026):** 🤝\n• **Head Judge (OREC 2026 Football) & Juror** – MRC, OREC, Guins Cup, RoboCup (2025–2026)\n• **IT Volunteer** – Techne Summit Alexandria (2025)\n• **Planetarium Science Center** – BA (2023–2026)\n• **Kinderbibliothek** – BA (2017–2026)"
         ),
         actions: [{ label: label(lang, 'View Full Timeline', 'شوف التايم لاين', 'Zeitachse ansehen'), type: 'scroll', target: 'experience' }],
         followUps: UI_TEXT[lang].quickPrompts.slice(1, 3),
@@ -842,11 +921,11 @@ export function analyzeQuery(rawInput, { langMode = 'auto', currentLang = 'en', 
       build: () => ({
         text: label(
           lang,
-          "Youssef's **13 core skills** ⚡:\n\n• **95%:** Python, HTML / CSS\n• **90%:** Mindstorm\n• **85%:** Git / GitHub\n• **80%:** JavaScript, Java, C++ (Arduino), React & Three.js, DSA, Problem Solving, AI & ML, IT, Robotics\n\nPlus **Hadoop, Spark** (NTI) & **SAS**!",
-          "دي **13 مهارة أساسية** عند يوسف ⚡:\n\n• **95%:** Python، HTML / CSS\n• **90%:** Mindstorm\n• **85%:** Git / GitHub\n• **80%:** JavaScript، Java، C++ (Arduino)، React & Three.js، DSA، Problem Solving، AI & ML، IT، Robotics\n\nوكمان **Hadoop و Spark** (في NTI) و **SAS**!",
-          "Youssefs **13 Kern-Skills** ⚡:\n\n• **95%:** Python, HTML / CSS\n• **90%:** Mindstorm\n• **85%:** Git / GitHub\n• **80%:** JavaScript, Java, C++ (Arduino), React & Three.js, DSA, Problem Solving, KI & ML, IT, Robotik\n\nDazu **Hadoop, Spark** (NTI) & **SAS**!"
+          "Youssef's **Capability Matrix** (organized by domain — no arbitrary % bars!) ⚡:\n\n• **Data & Big Data:** Python, Pandas, NumPy, Apache Spark/PySpark, Hadoop/HDFS, WARC Chunking, Matplotlib, SAS\n• **AI, ML & CS:** Scikit-learn, Regression/Classification, K-Medoids, DSA, A\\*/BFS, Problem Solving\n• **Web & 3D:** React 18, Three.js, JS, TypeScript, HTML5/CSS3, Framer Motion, Styled Components, Firebase\n• **Robotics & IT/AV:** LEGO Mindstorms, C++ (Arduino), IoT, Judging, Networking, AV Systems\n• **Workflow:** Git/GitHub, Java (GUI & DB), Tkinter, Vercel",
+          "مصفوفة **مهارات يوسف** (متقسمة حسب المجال بشكل احترافي!) ⚡:\n\n• **داتا و Big Data:** Python، Pandas، NumPy، Apache Spark/PySpark، Hadoop/HDFS، WARC Chunking، Matplotlib، SAS\n• **AI & ML و CS:** Scikit-learn، Regression/Classification، K-Medoids، DSA، A\\*/BFS، Problem Solving\n• **ويب و 3D:** React 18، Three.js، JS، TypeScript، HTML5/CSS3، Framer Motion، Styled Components، Firebase\n• **روبوتيكس و IT/AV:** LEGO Mindstorms، C++ (Arduino)، IoT، تحكيم، شبكات، أنظمة AV\n• **سوفت وير:** Git/GitHub، Java (GUI & DB)، Tkinter، Vercel",
+          "Youssefs **Skill-Matrix** nach Fachbereichen ⚡:\n\n• **Data & Big Data:** Python, Pandas, NumPy, Apache Spark/PySpark, Hadoop/HDFS, WARC-Chunking, Matplotlib, SAS\n• **KI, ML & Informatik:** Scikit-learn, Regression/Klassifikation, K-Medoids, DSA, A\\*/BFS, Problemlösung\n• **Web & 3D:** React 18, Three.js, JS, TypeScript, HTML5/CSS3, Framer Motion, Styled Components, Firebase\n• **Robotik & IT/AV:** LEGO Mindstorms, C++ (Arduino), IoT, Judging, Netzwerke, AV-Systeme\n• **Workflow:** Git/GitHub, Java (GUI & DB), Tkinter, Vercel"
         ),
-        actions: [{ label: label(lang, 'View Skills Tab', 'افتح المهارات', 'Skills öffnen'), type: 'scroll', target: 'skills' }],
+        actions: [{ label: label(lang, 'View Skill Matrix', 'افتح المهارات', 'Skill-Matrix öffnen'), type: 'scroll', target: 'skills' }],
         source: 'local',
       }),
     },

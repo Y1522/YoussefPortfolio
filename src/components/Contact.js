@@ -6,21 +6,21 @@ import { Canvas } from '@react-three/fiber';
 import ContactBear from './ContactBear';
 
 const IDLE_MESSAGES = [
-  "Hi there! I'm Beary — nice to meet you! 🐻",
-  "Drop a message and Youssef will get back quickly! ⚡",
-  "Hover the Email, Phone, or Location cards to see tips! ✨",
-  "From Alexandria to anywhere — let's build something cool! 🚀",
-  "Questions, ideas, or collaborations? Reach out! 🤝",
+  "Hi! I'm 3D Beary — click me to chat! 🐻💬",
+  "Ask me in English, مصري, or Deutsch! 🌐",
+  "Hover the social buttons to see me get shy! 🙈",
+  "Want to hire Youssef? Send a quick message below! ⚡",
+  "I know all 15 GitHub repos & live weather too! 🚀",
 ];
 
 const INFO_MESSAGES = {
-  email: 'Perfect for detailed project discussions and collaborations! 📧',
-  phone: 'Prefer a quick chat? Message Youssef directly on WhatsApp! 💬',
+  email: 'Perfect for job offers, internships & detailed discussions! 📧',
+  phone: 'Want a fast reply? Message Youssef on WhatsApp! 💬',
   location: 'Alexandria, Egypt — by the Mediterranean Sea! 🌊',
   social: "Whoa! Too much awesomeness — covering my eyes! 🙈",
 };
 
-const HIGHLIGHTS = ['Youssef', 'Alexandria', 'WhatsApp', 'Beary', 'awesomeness', 'collaborations'];
+const HIGHLIGHTS = ['Youssef', 'Alexandria', 'WhatsApp', 'Beary', 'awesomeness', 'hire', '15', 'مصري', 'Deutsch'];
 
 const renderHighlightedText = (text) => {
   const pattern = new RegExp(`(${HIGHLIGHTS.join('|')})`, 'gi');
@@ -50,6 +50,87 @@ const ContactSection = styled.section`
 const ContentContainer = styled.div`
   max-width: 1180px;
   width: 100%;
+`;
+
+const HireBanner = styled(motion.div)`
+  margin-bottom: 3.5rem;
+  padding: 2rem 2.25rem;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(
+    120deg,
+    rgba(145, 94, 255, 0.2),
+    rgba(13, 19, 44, 0.85) 55%,
+    rgba(0, 171, 250, 0.18)
+  );
+  border: 1px solid rgba(145, 94, 255, 0.38);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+  display: flex;
+  flex-direction: column;
+  gap: 1.3rem;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  @media (min-width: 820px) {
+    flex-direction: row;
+    align-items: center;
+  }
+`;
+
+const HireCopy = styled.div`
+  max-width: 640px;
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #7af0df;
+    margin-bottom: 0.45rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  h3 {
+    font-size: clamp(1.35rem, 2.8vw, 1.9rem);
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.35rem;
+  }
+
+  p {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.55;
+  }
+`;
+
+const HireActions = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+`;
+
+const HireLinkBtn = styled.a`
+  padding: 0.78rem 1.35rem;
+  border-radius: 12px;
+  background: ${(props) =>
+    props.$primary
+      ? 'linear-gradient(120deg, #915eff, #00abfa)'
+      : 'rgba(255, 255, 255, 0.06)'};
+  border: 1px solid
+    ${(props) => (props.$primary ? 'transparent' : 'rgba(148, 163, 255, 0.28)')};
+  color: #fff;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(145, 94, 255, 0.32);
+  }
 `;
 
 const SectionHeader = styled(motion.div)`
@@ -90,7 +171,7 @@ const ContactGrid = styled.div`
   gap: 2rem;
 
   @media (min-width: 900px) {
-    grid-template-columns: 1.15fr 0.95fr;
+    grid-template-columns: 1.12fr 0.98fr;
     align-items: start;
   }
 `;
@@ -171,7 +252,7 @@ const FormInput = styled.input`
 `;
 
 const FormTextarea = styled(FormInput).attrs({ as: 'textarea' })`
-  min-height: 140px;
+  min-height: 148px;
   resize: vertical;
 `;
 
@@ -220,7 +301,7 @@ const SubmitButton = styled(motion.button)`
 const RightColumn = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.4rem;
 `;
 
 const BearStage = styled(motion.div)`
@@ -228,36 +309,87 @@ const BearStage = styled(motion.div)`
   backdrop-filter: blur(18px);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
-  padding: 1.25rem 1.25rem 0.75rem;
+  padding: 1.15rem 1.15rem 0.6rem;
   box-shadow: var(--shadow-glass);
   display: flex;
   flex-direction: column;
   align-items: center;
   position: relative;
   overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+
+  &:hover {
+    border-color: rgba(0, 171, 250, 0.55);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48), 0 0 32px rgba(145, 94, 255, 0.22);
+  }
 
   &::before {
     content: '';
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle at 50% 60%, rgba(145, 94, 255, 0.16), transparent 65%);
+    background-image:
+      radial-gradient(circle at 50% 60%, rgba(0, 171, 250, 0.2), transparent 62%),
+      linear-gradient(rgba(148, 163, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 255, 0.04) 1px, transparent 1px);
+    background-size: 100% 100%, 30px 30px, 30px 30px;
     pointer-events: none;
   }
+`;
+
+const BearTopBar = styled.div`
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 2;
+  margin-bottom: 0.6rem;
+`;
+
+const StageTag = styled.span`
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+
+  span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #2dd4bf;
+  }
+`;
+
+const ChatPromptBadge = styled.span`
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  background: linear-gradient(120deg, rgba(145, 94, 255, 0.3), rgba(0, 171, 250, 0.24));
+  border: 1px solid rgba(0, 171, 250, 0.48);
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 600;
+  color: #e6f6ff;
 `;
 
 const SpeechBubble = styled.div`
   position: relative;
   z-index: 2;
-  background: rgba(5, 8, 22, 0.85);
-  border: 1px solid rgba(145, 94, 255, 0.36);
+  background: rgba(5, 8, 22, 0.86);
+  border: 1px solid rgba(145, 94, 255, 0.38);
   border-radius: 16px;
-  padding: 0.75rem 1.15rem;
-  font-size: 0.9rem;
+  padding: 0.65rem 1.05rem;
+  font-size: 0.86rem;
   color: var(--text-primary);
   text-align: center;
   line-height: 1.45;
   max-width: 96%;
-  min-height: 48px;
+  min-height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -273,7 +405,7 @@ const SpeechBubble = styled.div`
 
 const BearCanvasWrap = styled.div`
   width: 100%;
-  height: 180px;
+  height: 245px;
   position: relative;
   z-index: 1;
 `;
@@ -281,7 +413,7 @@ const BearCanvasWrap = styled.div`
 const InfoList = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
+  gap: 0.85rem;
 `;
 
 const InfoCard = styled(motion.div)`
@@ -289,7 +421,7 @@ const InfoCard = styled(motion.div)`
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1.1rem 1.25rem;
+  padding: 1.05rem 1.2rem;
   border-radius: 16px;
   background: var(--surface-glass);
   backdrop-filter: blur(14px);
@@ -305,7 +437,7 @@ const InfoCard = styled(motion.div)`
 const InfoLeft = styled.a`
   display: flex;
   align-items: center;
-  gap: 0.95rem;
+  gap: 0.9rem;
   text-decoration: none;
   color: inherit;
   min-width: 0;
@@ -313,8 +445,8 @@ const InfoLeft = styled.a`
 `;
 
 const IconCircle = styled.div`
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
   flex-shrink: 0;
   border-radius: 12px;
   background: linear-gradient(135deg, rgba(145, 94, 255, 0.35), rgba(0, 171, 250, 0.28));
@@ -325,8 +457,8 @@ const IconCircle = styled.div`
   color: #fff;
 
   svg {
-    width: 20px;
-    height: 20px;
+    width: 19px;
+    height: 19px;
   }
 `;
 
@@ -334,14 +466,14 @@ const InfoMeta = styled.div`
   min-width: 0;
 
   h4 {
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     color: var(--text-muted);
     font-weight: 500;
     margin-bottom: 0.1rem;
   }
 
   p {
-    font-size: 0.96rem;
+    font-size: 0.94rem;
     color: var(--text-primary);
     font-weight: 500;
     overflow: hidden;
@@ -377,18 +509,18 @@ const SocialRow = styled.div`
 
 const SocialPill = styled(motion.a)`
   flex: 1;
-  min-width: 110px;
+  min-width: 108px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.55rem;
-  padding: 0.78rem 1rem;
+  gap: 0.5rem;
+  padding: 0.76rem 0.95rem;
   border-radius: 12px;
   background: var(--surface-glass);
   border: 1px solid var(--border-subtle);
   color: var(--text-primary);
   text-decoration: none;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 600;
   transition: border-color 0.22s ease, background 0.22s ease;
 
@@ -398,8 +530,8 @@ const SocialPill = styled(motion.a)`
   }
 
   svg {
-    width: 18px;
-    height: 18px;
+    width: 17px;
+    height: 17px;
   }
 `;
 
@@ -411,7 +543,7 @@ const Toast = styled(motion.div)`
   z-index: 300;
   padding: 0.75rem 1.35rem;
   border-radius: 999px;
-  background: rgba(11, 16, 38, 0.94);
+  background: rgba(11, 16, 38, 0.95);
   border: 1px solid rgba(0, 171, 250, 0.45);
   box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
   color: var(--text-primary);
@@ -419,9 +551,9 @@ const Toast = styled(motion.div)`
   font-size: 0.84rem;
 `;
 
-const Contact = () => {
+const Contact = ({ onOpenChat }) => {
   const [ref, inView] = useInView({
-    threshold: 0.1,
+    threshold: 0.08,
     triggerOnce: true,
   });
 
@@ -450,7 +582,7 @@ const Contact = () => {
     const interval = setInterval(() => {
       index = (index + 1) % IDLE_MESSAGES.length;
       setBearMessage(IDLE_MESSAGES[index]);
-    }, 4500);
+    }, 4200);
     return () => clearInterval(interval);
   }, [isCustomMessage, coverEyes]);
 
@@ -461,7 +593,6 @@ const Contact = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-
     if (sendMethod === 'whatsapp') {
       const text = encodeURIComponent(
         `Name: ${formData.name}\nEmail: ${formData.email}\nSubject: ${formData.subject}\n\nMessage: ${formData.message}`
@@ -513,7 +644,7 @@ const Contact = () => {
     {
       id: 'location',
       title: 'Location',
-      text: 'Alex, Egypt',
+      text: 'Alexandria, Egypt',
       href: 'https://maps.google.com/?q=Alexandria,Egypt',
       copyable: false,
       icon: (
@@ -555,9 +686,41 @@ const Contact = () => {
     },
   ];
 
+  const handleOpenBearyChat = () => {
+    if (onOpenChat) onOpenChat('beary');
+  };
+
   return (
     <ContactSection id="contact" ref={ref}>
       <ContentContainer>
+        <HireBanner
+          initial={{ opacity: 0, y: 20 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.45 }}
+        >
+          <HireCopy>
+            <span className="eyebrow">● Ready for Impactful Roles &amp; Collaborations</span>
+            <h3>Looking for Data Science, Big Data, Web, or Event-Tech Talent?</h3>
+            <p>
+              Whether it's an internship, full/part-time tech role, freelance build, or research
+              collaboration — let's turn ideas into reliable, shipped results.
+            </p>
+          </HireCopy>
+          <HireActions>
+            <HireLinkBtn
+              $primary
+              href="https://wa.me/201204385018"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp Me ↗
+            </HireLinkBtn>
+            <HireLinkBtn href="mailto:youssefssayed5@gmail.com">
+              Email Offer ↗
+            </HireLinkBtn>
+          </HireActions>
+        </HireBanner>
+
         <SectionHeader
           initial={{ opacity: 0, y: 24 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -577,7 +740,7 @@ const Contact = () => {
           >
             <PanelTitle>Send a Message</PanelTitle>
             <PanelSubtitle>
-              Have a project idea, internship opportunity, or question? Choose WhatsApp or Email.
+              Job offers, collaborations, or quick questions — pick WhatsApp or Email.
             </PanelSubtitle>
 
             <Form onSubmit={handleSubmit}>
@@ -603,7 +766,7 @@ const Contact = () => {
                     id="contact-email"
                     type="email"
                     name="email"
-                    placeholder="you@example.com"
+                    placeholder="you@company.com"
                     required
                     value={formData.email}
                     onChange={handleInputChange}
@@ -617,7 +780,7 @@ const Contact = () => {
                   id="contact-subject"
                   type="text"
                   name="subject"
-                  placeholder="Project collaboration / Question"
+                  placeholder="Internship / Role / Project Collaboration"
                   required
                   minLength={2}
                   maxLength={100}
@@ -631,7 +794,7 @@ const Contact = () => {
                 <FormTextarea
                   id="contact-message"
                   name="message"
-                  placeholder="Tell me a bit about what you're working on..."
+                  placeholder="Tell me about the role, project, or idea..."
                   required
                   minLength={10}
                   maxLength={1000}
@@ -672,10 +835,28 @@ const Contact = () => {
 
           <RightColumn>
             <BearStage
+              role="button"
+              tabIndex={0}
+              aria-label="Open chat with 3D Beary AI assistant"
+              onClick={handleOpenBearyChat}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  handleOpenBearyChat();
+                }
+              }}
               initial={{ opacity: 0, y: 24 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: 0.14 }}
+              whileTap={{ scale: 0.99 }}
             >
+              <BearTopBar>
+                <StageTag>
+                  <span /> beary.3d
+                </StageTag>
+                <ChatPromptBadge>🐻 Click to chat</ChatPromptBadge>
+              </BearTopBar>
+
               <SpeechBubble>
                 <AnimatePresence mode="wait">
                   <motion.span
@@ -689,17 +870,19 @@ const Contact = () => {
                   </motion.span>
                 </AnimatePresence>
               </SpeechBubble>
+
               <BearCanvasWrap>
                 <Canvas
-                  dpr={[1, 1.8]}
-                  camera={{ position: [0, 0.08, 4.6], fov: 46 }}
+                  dpr={[1, 2]}
+                  camera={{ position: [0, 0.18, 4.35], fov: 42 }}
                   style={{ width: '100%', height: '100%', background: 'transparent' }}
                 >
-                  <ambientLight intensity={0.75} />
-                  <pointLight position={[6, 6, 8]} intensity={0.65} />
-                  <group scale={1.65}>
-                    <ContactBear socialHover={coverEyes} />
-                  </group>
+                  <ambientLight intensity={0.65} />
+                  <directionalLight position={[4, 6, 5]} intensity={1.35} color="#ffffff" />
+                  <pointLight position={[-4, 2, 4]} intensity={1.1} color="#915eff" />
+                  <pointLight position={[4, -1, 3]} intensity={1.1} color="#00d2ff" />
+                  <pointLight position={[0, 4, -3]} intensity={0.85} color="#2dd4bf" />
+                  <ContactBear socialHover={coverEyes} />
                 </Canvas>
               </BearCanvasWrap>
             </BearStage>

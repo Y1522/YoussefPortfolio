@@ -629,10 +629,10 @@ const getSourceBadgeText = (msg, ui) => {
   return ui.badgeLocal;
 };
 
-const RobotChatbot = ({ isOpen, onClose, onNavigate }) => {
+const RobotChatbot = ({ isOpen, persona = 'robo', onClose, onNavigate }) => {
   const [langMode, setLangMode] = useState('auto');
   const [activeLang, setActiveLang] = useState('en');
-  const [messages, setMessages] = useState(() => [getWelcomeMessage('en')]);
+  const [messages, setMessages] = useState(() => [getWelcomeMessage('en', persona)]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [loadingKind, setLoadingKind] = useState('local');
@@ -640,13 +640,30 @@ const RobotChatbot = ({ isOpen, onClose, onNavigate }) => {
   const [speakingId, setSpeakingId] = useState(null);
   const [autoSpeak, setAutoSpeak] = useState(false);
 
+  const isBeary = persona === 'beary';
   const contextRef = useRef({});
   const messagesEndRef = useRef(null);
   const inputRef = useRef(null);
   const requestIdRef = useRef(0);
 
   const ui = UI_TEXT[activeLang] || UI_TEXT.en;
+  const headerTitle = isBeary
+    ? activeLang === 'ar'
+      ? 'بيري · مساعد يوسف الذكي'
+      : activeLang === 'de'
+      ? 'Beary · Youssefs KI-Guide'
+      : "Beary · Youssef's AI Guide"
+    : ui.botTitle;
   const speechSupported = typeof window !== 'undefined' && 'speechSynthesis' in window;
+
+  useEffect(() => {
+    setMessages((prev) => {
+      if (prev.length === 1 && prev[0].id.startsWith('welcome')) {
+        return [getWelcomeMessage(activeLang, persona)];
+      }
+      return prev;
+    });
+  }, [persona, activeLang]);
 
   const stopSpeaking = useCallback(() => {
     if (speechSupported) {
@@ -713,7 +730,7 @@ const RobotChatbot = ({ isOpen, onClose, onNavigate }) => {
     const next = mode === 'auto' ? activeLang : mode;
     setActiveLang(next);
     if (messages.length === 1 && messages[0].id.startsWith('welcome')) {
-      setMessages([getWelcomeMessage(next)]);
+      setMessages([getWelcomeMessage(next, persona)]);
     }
   };
 
@@ -835,7 +852,7 @@ const RobotChatbot = ({ isOpen, onClose, onNavigate }) => {
     setIsLoading(false);
     setForceWeb(false);
     setInput('');
-    setMessages([getWelcomeMessage(activeLang)]);
+    setMessages([getWelcomeMessage(activeLang, persona)]);
   };
 
   const handleAction = (target) => {
@@ -869,9 +886,9 @@ const RobotChatbot = ({ isOpen, onClose, onNavigate }) => {
           >
             <ChatHeader>
               <BotIdentity>
-                <BotAvatar>🤖</BotAvatar>
+                <BotAvatar>{isBeary ? '🐻' : '🤖'}</BotAvatar>
                 <BotMeta>
-                  <h4>{ui.botTitle}</h4>
+                  <h4>{headerTitle}</h4>
                   <span>● {ui.status}</span>
                 </BotMeta>
               </BotIdentity>

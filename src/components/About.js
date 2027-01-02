@@ -2,7 +2,6 @@ import React, { useState, useEffect, useRef } from 'react';
 import styled, { keyframes } from 'styled-components';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import RobotChatbot from './RobotChatbot';
 
 const ROBOT_MESSAGES = [
   "Click me · EN · مصري · DE 💬",
@@ -586,8 +585,7 @@ const InteractiveRobot = ({ onOpenChat }) => {
   );
 };
 
-const About = ({ onNavigate }) => {
-  const [chatOpen, setChatOpen] = useState(false);
+const About = ({ onOpenChat }) => {
   const [ref, inView] = useInView({
     threshold: 0.15,
     triggerOnce: true,
@@ -595,40 +593,40 @@ const About = ({ onNavigate }) => {
 
   const stats = [
     { prefix: '+', target: 2, suffix: '', label: 'Years Experience' },
-    { prefix: '', target: 20, suffix: '+', label: 'Projects Completed' },
-    { prefix: '', target: 13, suffix: '+', label: 'Technical Skills' },
-    { prefix: '', target: 7, suffix: '', label: 'Roles & Activities' },
+    { prefix: '', target: 15, suffix: '', label: 'Public GitHub Repos' },
+    { prefix: '', target: 20, suffix: '+', label: 'Total Projects Built' },
+    { prefix: '', target: 7, suffix: '', label: 'Pro & Volunteer Roles' },
   ];
 
   const [counts, setCounts] = useState(stats.map(() => 0));
 
   const skills = [
-    'Python', 'Java', 'JavaScript', 'C++ (Arduino)', 'CSS', 'HTML',
-    'React', 'Three.js', 'Git & GitHub', 'Data Structures & Algorithms',
-    'Problem Solving', 'AI & ML', 'IT', 'Robotics', 'Mindstorm',
+    'Python', 'Apache Spark', 'Hadoop', 'Java', 'JavaScript', 'TypeScript',
+    'React', 'Three.js', 'C++ (Arduino)', 'AI & ML', 'Git & GitHub',
+    'Data Structures & Algorithms', 'Robotics', 'Mindstorms', 'IT & AV Systems',
   ];
 
   const focusAreas = [
     {
       icon: '📊',
       title: 'Data Science & Big Data',
-      desc: 'End-to-end analytics pipelines, EDA, forecasting, machine learning, and Big Data tools like Hadoop & Spark.',
+      desc: 'End-to-end analytics pipelines, WARC multilingual chunking, Apache Spark, Hadoop, forecasting & ML modeling.',
     },
     {
       icon: '💻',
-      title: 'Modern & 3D Web',
-      desc: 'Building fast, responsive, interactive web experiences with React, Three.js, Framer Motion, and clean UI systems.',
+      title: 'Modern & Interactive 3D Web',
+      desc: 'Fast, responsive web experiences built with React, Three.js, Framer Motion, TypeScript & Firebase Hosting.',
     },
     {
-      icon: '🤖',
-      title: 'Robotics & STEM Mentorship',
-      desc: 'Teaching robotics, AI, coding & IoT, mentoring competition teams, and judging events like RoboCup & MRC.',
+      icon: '🎯',
+      title: 'Events, IT/AV & Robotics Leadership',
+      desc: 'Full-time Events Specialist at BA PSC, part-time IT & AV Organizer at Icom Group, and Head Judge at OREC 2026.',
     },
   ];
 
   useEffect(() => {
     if (!inView) return;
-    const targets = [2, 20, 13, 7];
+    const targets = [2, 15, 20, 7];
     const duration = 1400;
     const startTime = performance.now();
     let frameId;
@@ -697,7 +695,7 @@ const About = ({ onNavigate }) => {
             </SkillsContainer>
           </GlassCard>
 
-          <InteractiveRobot onOpenChat={() => setChatOpen(true)} />
+          <InteractiveRobot onOpenChat={() => onOpenChat && onOpenChat('robo')} />
         </AboutGrid>
 
         <FocusGrid>
@@ -731,12 +729,6 @@ const About = ({ onNavigate }) => {
           ))}
         </StatsContainer>
       </ContentContainer>
-
-      <RobotChatbot
-        isOpen={chatOpen}
-        onClose={() => setChatOpen(false)}
-        onNavigate={onNavigate}
-      />
     </AboutSection>
   );
 };

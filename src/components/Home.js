@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import styled, { keyframes } from 'styled-components';
 import { motion, AnimatePresence } from 'framer-motion';
-import profilePhoto from '../assets/my foto ( cv).png';
+import profilePhoto from '../assets/youssef-profile.jpg';
 
 const pulseDot = keyframes`
   0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.35); opacity: 0.55; }
+  50% { transform: scale(1.35); opacity: 0.5; }
 `;
 
 const spinSlow = keyframes`
@@ -19,7 +19,7 @@ const HomeSection = styled.section`
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  padding: 7.5rem 2rem 4.5rem;
+  padding: 7.5rem 2rem 3.5rem;
   position: relative;
   overflow: hidden;
 `;
@@ -27,13 +27,13 @@ const HomeSection = styled.section`
 const ContentWrapper = styled(motion.div)`
   display: grid;
   grid-template-columns: 1fr;
-  gap: 3.5rem;
+  gap: 3rem;
   align-items: center;
   max-width: 1180px;
   width: 100%;
 
   @media (min-width: 920px) {
-    grid-template-columns: 1.25fr 0.85fr;
+    grid-template-columns: 1.22fr 0.88fr;
     gap: 4rem;
   }
 `;
@@ -55,15 +55,15 @@ const StatusPill = styled(motion.div)`
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  padding: 0.45rem 1rem;
+  padding: 0.45rem 1.05rem;
   border-radius: 999px;
-  background: rgba(145, 94, 255, 0.12);
-  border: 1px solid rgba(145, 94, 255, 0.34);
+  background: rgba(45, 212, 191, 0.1);
+  border: 1px solid rgba(45, 212, 191, 0.35);
   font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: #d4dbff;
-  letter-spacing: 0.04em;
-  margin-bottom: 1.5rem;
+  font-size: 0.77rem;
+  color: #a9f7eb;
+  letter-spacing: 0.03em;
+  margin-bottom: 1.4rem;
   backdrop-filter: blur(10px);
 `;
 
@@ -72,15 +72,15 @@ const LiveDot = styled.span`
   height: 8px;
   border-radius: 50%;
   background: #2dd4bf;
-  box-shadow: 0 0 10px rgba(45, 212, 191, 0.8);
+  box-shadow: 0 0 12px rgba(45, 212, 191, 0.85);
   animation: ${pulseDot} 2s ease-in-out infinite;
 `;
 
 const MainHeading = styled(motion.h1)`
-  font-size: clamp(2.6rem, 6vw, 4.7rem);
-  font-weight: 700;
-  line-height: 1.08;
-  margin-bottom: 1.15rem;
+  font-size: clamp(2.55rem, 5.8vw, 4.6rem);
+  font-weight: 800;
+  line-height: 1.07;
+  margin-bottom: 1.1rem;
   color: var(--text-primary);
 `;
 
@@ -89,9 +89,9 @@ const RoleTicker = styled(motion.div)`
   align-items: center;
   gap: 0.6rem;
   min-height: 2.3rem;
-  margin-bottom: 1.4rem;
+  margin-bottom: 1.25rem;
   font-family: var(--font-mono);
-  font-size: clamp(0.95rem, 2vw, 1.2rem);
+  font-size: clamp(0.92rem, 2vw, 1.18rem);
   color: var(--accent-cyan);
 `;
 
@@ -100,18 +100,44 @@ const RolePrefix = styled.span`
 `;
 
 const Description = styled(motion.p)`
-  font-size: 1.05rem;
+  font-size: 1.04rem;
   color: var(--text-secondary);
-  line-height: 1.75;
-  max-width: 580px;
-  margin-bottom: 2.15rem;
+  line-height: 1.76;
+  max-width: 590px;
+  margin-bottom: 1.6rem;
+
+  strong {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+`;
+
+const ProofStrip = styled(motion.div)`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 2rem;
+
+  @media (max-width: 919px) {
+    justify-content: center;
+  }
+`;
+
+const ProofChip = styled.span`
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 0.34rem 0.78rem;
+  border-radius: 8px;
+  background: rgba(13, 19, 44, 0.68);
+  border: 1px solid rgba(148, 163, 255, 0.2);
+  color: #cfd8f7;
 `;
 
 const ButtonRow = styled(motion.div)`
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
-  margin-bottom: 2.2rem;
+  gap: 0.9rem;
+  margin-bottom: 2rem;
 
   @media (max-width: 919px) {
     justify-content: center;
@@ -133,13 +159,13 @@ const PrimaryButton = styled(motion.button)`
   font-weight: 600;
   cursor: pointer;
   overflow: hidden;
-  box-shadow: 0 12px 30px rgba(145, 94, 255, 0.35);
+  box-shadow: 0 12px 30px rgba(145, 94, 255, 0.38);
 
   &::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.26), transparent);
     transform: translateX(-100%);
     transition: transform 0.6s ease;
   }
@@ -153,10 +179,10 @@ const SecondaryButton = styled(motion.button)`
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  padding: 0.9rem 1.75rem;
+  padding: 0.9rem 1.65rem;
   border-radius: 14px;
-  border: 1px solid rgba(148, 163, 255, 0.26);
-  background: rgba(13, 19, 44, 0.6);
+  border: 1px solid rgba(148, 163, 255, 0.28);
+  background: rgba(13, 19, 44, 0.65);
   backdrop-filter: blur(12px);
   color: var(--text-primary);
   font-family: var(--font-body);
@@ -167,14 +193,36 @@ const SecondaryButton = styled(motion.button)`
 
   &:hover {
     border-color: var(--accent-cyan);
-    background: rgba(0, 171, 250, 0.12);
+    background: rgba(0, 171, 250, 0.14);
+  }
+`;
+
+const ChatButton = styled(motion.button)`
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1.4rem;
+  border-radius: 14px;
+  border: 1px solid rgba(45, 212, 191, 0.38);
+  background: rgba(45, 212, 191, 0.08);
+  color: #a9f7eb;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.25s ease, background 0.25s ease;
+
+  &:hover {
+    border-color: rgba(45, 212, 191, 0.68);
+    background: rgba(45, 212, 191, 0.16);
+    color: #ffffff;
   }
 `;
 
 const SocialRow = styled(motion.div)`
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.7rem;
 `;
 
 const SocialIcon = styled(motion.a)`
@@ -182,7 +230,7 @@ const SocialIcon = styled(motion.a)`
   height: 42px;
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(148, 163, 255, 0.16);
+  border: 1px solid rgba(148, 163, 255, 0.18);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -192,7 +240,7 @@ const SocialIcon = styled(motion.a)`
   &:hover {
     color: #ffffff;
     border-color: var(--accent-violet);
-    background: rgba(145, 94, 255, 0.18);
+    background: rgba(145, 94, 255, 0.2);
   }
 
   svg {
@@ -216,39 +264,80 @@ const VisualSide = styled(motion.div)`
 
 const HaloRing = styled.div`
   position: absolute;
-  width: clamp(280px, 34vw, 390px);
-  height: clamp(280px, 34vw, 390px);
+  width: clamp(290px, 34vw, 410px);
+  height: clamp(290px, 34vw, 410px);
   border-radius: 50%;
   background: conic-gradient(
     from 0deg,
-    rgba(145, 94, 255, 0.45),
-    rgba(0, 171, 250, 0.35),
-    rgba(45, 212, 191, 0.2),
-    rgba(145, 94, 255, 0.45)
+    rgba(145, 94, 255, 0.5),
+    rgba(0, 171, 250, 0.4),
+    rgba(45, 212, 191, 0.25),
+    rgba(145, 94, 255, 0.5)
   );
-  filter: blur(42px);
-  opacity: 0.55;
+  filter: blur(44px);
+  opacity: 0.58;
   animation: ${spinSlow} 18s linear infinite;
   pointer-events: none;
 `;
 
 const PortraitFrame = styled(motion.div)`
   position: relative;
-  width: clamp(240px, 28vw, 330px);
-  aspect-ratio: 4 / 5;
-  border-radius: 28px;
-  padding: 10px;
-  background: linear-gradient(145deg, rgba(145, 94, 255, 0.55), rgba(0, 171, 250, 0.35), rgba(13, 19, 44, 0.8));
-  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
+  width: clamp(250px, 29vw, 355px);
+  aspect-ratio: 3 / 4;
+  border-radius: 30px;
+  padding: 8px;
+  background: linear-gradient(145deg, rgba(145, 94, 255, 0.72), rgba(0, 171, 250, 0.5), rgba(45, 212, 191, 0.35));
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.62);
+
+  .inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 23px;
+    overflow: hidden;
+    position: relative;
+    background: #0b1026;
+  }
 
   img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center top;
-    border-radius: 20px;
+    object-position: center 14%;
     display: block;
-    background: #0b1026;
+    transition: transform 0.55s ease;
+  }
+
+  &:hover img {
+    transform: scale(1.04);
+  }
+`;
+
+const PortraitBadge = styled.div`
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  right: 14px;
+  padding: 0.65rem 0.9rem;
+  border-radius: 14px;
+  background: rgba(5, 8, 22, 0.78);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(148, 163, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+
+  .name {
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .sub {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: #7af0df;
   }
 `;
 
@@ -257,34 +346,31 @@ const FloatingChip = styled(motion.div)`
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.55rem 0.9rem;
+  padding: 0.55rem 0.95rem;
   border-radius: 12px;
-  background: rgba(11, 16, 38, 0.86);
+  background: rgba(11, 16, 38, 0.88);
   backdrop-filter: blur(14px);
-  border: 1px solid rgba(148, 163, 255, 0.24);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+  border: 1px solid rgba(148, 163, 255, 0.26);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   color: var(--text-primary);
   white-space: nowrap;
   z-index: 3;
 
-  @media (max-width: 520px) {
+  @media (max-width: 560px) {
     display: none;
   }
 `;
 
 const ScrollIndicator = styled(motion.button)`
-  position: absolute;
-  bottom: 1.5rem;
-  left: 50%;
-  transform: translateX(-50%);
+  margin-top: 2rem;
   background: none;
   border: none;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.4rem;
   color: var(--text-muted);
   font-family: var(--font-mono);
   font-size: 0.72rem;
@@ -309,13 +395,13 @@ const MouseOutline = styled.span`
 `;
 
 const ROLES = [
-  'Data Science Student',
-  'Big Data Intern @ NTI',
-  'Web & 3D Developer',
-  'Robotics Instructor',
+  'Events Specialist @ BA PSC',
+  'IT & AV Organizer @ Icom Group',
+  'Data Science & Big Data (Spark)',
+  'Web, 3D & AI Developer',
 ];
 
-const Home = ({ onProjectsClick, onContactClick }) => {
+const Home = ({ onProjectsClick, onContactClick, onOpenChat }) => {
   const [roleIndex, setRoleIndex] = useState(0);
 
   useEffect(() => {
@@ -329,33 +415,17 @@ const Home = ({ onProjectsClick, onContactClick }) => {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: { delayChildren: 0.15, staggerChildren: 0.1 },
+      transition: { delayChildren: 0.1, staggerChildren: 0.08 },
     },
   };
 
   const itemVariants = {
-    hidden: { y: 24, opacity: 0 },
+    hidden: { y: 22, opacity: 0 },
     visible: {
       y: 0,
       opacity: 1,
-      transition: { type: 'spring', stiffness: 110, damping: 18 },
+      transition: { type: 'spring', stiffness: 115, damping: 18 },
     },
-  };
-
-  const handleContact = () => {
-    if (onContactClick) {
-      onContactClick();
-    } else {
-      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  const handleProjects = () => {
-    if (onProjectsClick) {
-      onProjectsClick();
-    } else {
-      document.getElementById('resume')?.scrollIntoView({ behavior: 'smooth' });
-    }
   };
 
   return (
@@ -368,13 +438,13 @@ const Home = ({ onProjectsClick, onContactClick }) => {
         <TextContent>
           <StatusPill variants={itemVariants}>
             <LiveDot />
-            Alexandria, Egypt · Data Science & Tech
+            Open to Internships, Freelance &amp; Tech Roles
           </StatusPill>
 
           <MainHeading variants={itemVariants}>
             Hi, I'm <span className="gradient-text">Youssef</span>
             <br />
-            Building with Data & Code.
+            Data, Events &amp; Code.
           </MainHeading>
 
           <RoleTicker variants={itemVariants}>
@@ -385,7 +455,7 @@ const Home = ({ onProjectsClick, onContactClick }) => {
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.3 }}
+                transition={{ duration: 0.28 }}
               >
                 {ROLES[roleIndex]}
               </motion.span>
@@ -393,27 +463,43 @@ const Home = ({ onProjectsClick, onContactClick }) => {
           </RoleTicker>
 
           <Description variants={itemVariants}>
-            Passionate Data Science student with a keen interest in web development, robotics, and
-            information technology. I enjoy creating innovative solutions, exploring new
-            technologies, and applying data-driven insights to build impactful and user-focused
-            projects.
+            Third-year <strong>Data Science student</strong> turning complex data and big ideas
+            into real products — from <strong>WARC/Spark Big Data pipelines</strong> and ML models
+            to <strong>interactive 3D web apps</strong> and large-scale tech events at{' '}
+            <strong>Bibliotheca Alexandrina</strong> and <strong>Icom Group</strong>.
           </Description>
+
+          <ProofStrip variants={itemVariants}>
+            <ProofChip>15 Public Repos</ProofChip>
+            <ProofChip>8 Live Demos</ProofChip>
+            <ProofChip>BA PSC · NTI · Icom</ProofChip>
+            <ProofChip>OREC 2026 Head Judge</ProofChip>
+          </ProofStrip>
 
           <ButtonRow variants={itemVariants}>
             <PrimaryButton
               whileHover={{ scale: 1.04, y: -2 }}
               whileTap={{ scale: 0.97 }}
-              onClick={handleContact}
+              onClick={onContactClick}
             >
-              Let's Talk <span>→</span>
+              Hire / Let's Talk <span>→</span>
             </PrimaryButton>
             <SecondaryButton
               whileHover={{ scale: 1.04, y: -2 }}
               whileTap={{ scale: 0.97 }}
-              onClick={handleProjects}
+              onClick={onProjectsClick}
             >
               Explore Projects <span>↓</span>
             </SecondaryButton>
+            {onOpenChat && (
+              <ChatButton
+                whileHover={{ scale: 1.04, y: -2 }}
+                whileTap={{ scale: 0.97 }}
+                onClick={onOpenChat}
+              >
+                🤖 Ask AI
+              </ChatButton>
+            )}
           </ButtonRow>
 
           <SocialRow variants={itemVariants}>
@@ -440,6 +526,17 @@ const Home = ({ onProjectsClick, onContactClick }) => {
               </svg>
             </SocialIcon>
             <SocialIcon
+              href="https://wa.me/201204385018"
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={{ y: -3 }}
+              aria-label="WhatsApp"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              </svg>
+            </SocialIcon>
+            <SocialIcon
               href="mailto:youssefssayed5@gmail.com"
               whileHover={{ y: -3 }}
               aria-label="Send Email"
@@ -455,24 +552,38 @@ const Home = ({ onProjectsClick, onContactClick }) => {
           <HaloRing />
           <PortraitFrame
             className="float-animation"
-            whileHover={{ scale: 1.03, rotate: -1 }}
+            whileHover={{ scale: 1.02 }}
             transition={{ type: 'spring', stiffness: 260, damping: 20 }}
           >
-            <img src={profilePhoto} alt="Youssef Sayed portrait" />
+            <div className="inner">
+              <img src={profilePhoto} alt="Youssef Sayed in black suit and tie" />
+              <PortraitBadge>
+                <span className="name">Youssef Sayed</span>
+                <span className="sub">Alexandria, EG</span>
+              </PortraitBadge>
+            </div>
           </PortraitFrame>
 
           <FloatingChip
-            style={{ top: '12%', left: '0%' }}
+            style={{ top: '10%', left: '-2%' }}
             animate={{ y: [0, -8, 0] }}
-            transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
+            transition={{ duration: 4.4, repeat: Infinity, ease: 'easeInOut' }}
           >
-            <span style={{ color: '#00abfa' }}>●</span> Python · ML
+            <span style={{ color: '#2dd4bf' }}>●</span> Spark · Hadoop · WARC
           </FloatingChip>
 
           <FloatingChip
-            style={{ bottom: '18%', right: '-2%' }}
+            style={{ top: '46%', right: '-6%' }}
+            animate={{ y: [0, 7, 0] }}
+            transition={{ duration: 5.0, repeat: Infinity, ease: 'easeInOut' }}
+          >
+            <span style={{ color: '#00abfa' }}>●</span> Python · AI / ML
+          </FloatingChip>
+
+          <FloatingChip
+            style={{ bottom: '15%', left: '-4%' }}
             animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 5.2, repeat: Infinity, ease: 'easeInOut' }}
+            transition={{ duration: 5.4, repeat: Infinity, ease: 'easeInOut' }}
           >
             <span style={{ color: '#915eff' }}>●</span> React · Three.js
           </FloatingChip>
@@ -482,7 +593,7 @@ const Home = ({ onProjectsClick, onContactClick }) => {
       <ScrollIndicator
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1.1 }}
+        transition={{ delay: 1 }}
         onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
       >
         <MouseOutline>

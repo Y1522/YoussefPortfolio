@@ -2,29 +2,25 @@ import React, { useRef, useEffect, useMemo } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 
+// Upgraded true-3D sculptural sci-fi Beary companion matching Robo's violet + cyan aesthetic.
 const ContactBear = React.memo(({ socialHover }) => {
-  const group = useRef();
-  const leftEye = useRef();
-  const rightEye = useRef();
-  const leftPupil = useRef();
-  const rightPupil = useRef();
-  const leftHand = useRef();
-  const rightHand = useRef();
-  const mouth = useRef();
+  const rootRef = useRef();
+  const headRef = useRef();
+  const leftEyeRef = useRef();
+  const rightEyeRef = useRef();
+  const leftArmRef = useRef();
+  const rightArmRef = useRef();
+  const mouthRef = useRef();
+  const coreRingRef = useRef();
+  const haloRef = useRef();
 
-  const mousePositionRef = useRef([0, 0]);
+  const mouseRef = useRef([0, 0]);
   const blinkingRef = useRef(false);
-  const expressionRef = useRef('normal');
   const socialHoverRef = useRef(socialHover);
 
   useEffect(() => {
     socialHoverRef.current = socialHover;
   }, [socialHover]);
-
-  const behaviorTimers = useMemo(() => ({
-    blinkInterval: 2800 + Math.random() * 1800,
-    expressionInterval: 4200 + Math.random() * 2500,
-  }), []);
 
   useEffect(() => {
     let ticking = false;
@@ -33,13 +29,12 @@ const ContactBear = React.memo(({ socialHover }) => {
         window.requestAnimationFrame(() => {
           const x = (event.clientX / window.innerWidth) * 2 - 1;
           const y = -((event.clientY / window.innerHeight) * 2 - 1);
-          mousePositionRef.current = [x, y];
+          mouseRef.current = [x, y];
           ticking = false;
         });
         ticking = true;
       }
     };
-
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
 
     let blinkTimeout;
@@ -47,260 +42,330 @@ const ContactBear = React.memo(({ socialHover }) => {
       blinkingRef.current = true;
       blinkTimeout = setTimeout(() => {
         blinkingRef.current = false;
-      }, 170);
-    }, behaviorTimers.blinkInterval);
-
-    const expressionInterval = setInterval(() => {
-      if (!socialHoverRef.current) {
-        const expressions = ['normal', 'happy', 'surprised'];
-        expressionRef.current = expressions[Math.floor(Math.random() * expressions.length)];
-      }
-    }, behaviorTimers.expressionInterval);
+      }, 160);
+    }, 3200);
 
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
       clearInterval(blinkInterval);
-      clearInterval(expressionInterval);
       if (blinkTimeout) clearTimeout(blinkTimeout);
     };
-  }, [behaviorTimers]);
+  }, []);
 
-  const colors = useMemo(() => ({
-    bodyMain: '#915eff',
-    bodyOutline: '#5b33b8',
-    earInner: '#00abfa',
-    eyeWhite: '#f4f6ff',
-    pupils: '#00abfa',
-    nose: '#00abfa',
-    mouth: '#00abfa',
-    paws: '#6a3bba',
-  }), []);
+  const mats = useMemo(
+    () => ({
+      suitPrimary: '#7c4dff',
+      suitDeep: '#4a2a9e',
+      trim: '#b8c4ea',
+      visor: '#070b1a',
+      glowCyan: '#00d2ff',
+      glowTeal: '#2dd4bf',
+      snout: '#cdd7f4',
+    }),
+    []
+  );
 
   useFrame(({ clock }) => {
-    const time = clock.getElapsedTime();
+    const t = clock.getElapsedTime();
+    const [mx, my] = mouseRef.current;
+    const covering = socialHoverRef.current;
 
-    if (group.current) {
-      group.current.position.y = Math.sin(time * 1.4) * 0.045;
+    // Gentle breathing / hover bob
+    if (rootRef.current) {
+      rootRef.current.position.y = Math.sin(t * 1.5) * 0.055 - 0.1;
+      rootRef.current.rotation.y = THREE.MathUtils.lerp(
+        rootRef.current.rotation.y,
+        covering ? Math.sin(t * 3) * 0.06 : mx * 0.18,
+        0.06
+      );
     }
 
-    if (leftEye.current && rightEye.current) {
-      if (socialHoverRef.current) {
-        leftEye.current.scale.y = THREE.MathUtils.lerp(leftEye.current.scale.y, 0.06, 0.25);
-        rightEye.current.scale.y = THREE.MathUtils.lerp(rightEye.current.scale.y, 0.06, 0.25);
-      } else if (blinkingRef.current) {
-        leftEye.current.scale.y = 0.1;
-        rightEye.current.scale.y = 0.1;
+    // 3D Head tracks cursor (or tilts shyly when covering eyes!)
+    if (headRef.current) {
+      headRef.current.rotation.y = THREE.MathUtils.lerp(
+        headRef.current.rotation.y,
+        covering ? 0 : mx * 0.42,
+        0.08
+      );
+      headRef.current.rotation.x = THREE.MathUtils.lerp(
+        headRef.current.rotation.x,
+        covering ? 0.16 : -my * 0.24,
+        0.08
+      );
+      headRef.current.rotation.z = THREE.MathUtils.lerp(
+        headRef.current.rotation.z,
+        covering ? Math.sin(t * 4) * 0.05 : -mx * 0.06,
+        0.08
+      );
+    }
+
+    // Blinking / closing eyes
+    if (leftEyeRef.current && rightEyeRef.current) {
+      const targetY = covering ? 0.1 : blinkingRef.current ? 0.08 : 1;
+      leftEyeRef.current.scale.y = THREE.MathUtils.lerp(leftEyeRef.current.scale.y, targetY, 0.28);
+      rightEyeRef.current.scale.y = THREE.MathUtils.lerp(rightEyeRef.current.scale.y, targetY, 0.28);
+    }
+
+    // Articulated 3D arms swing UP in front of the visor to cover Beary's eyes on social hover
+    if (leftArmRef.current && rightArmRef.current) {
+      if (covering) {
+        leftArmRef.current.rotation.x = THREE.MathUtils.lerp(leftArmRef.current.rotation.x, -2.05, 0.14);
+        leftArmRef.current.rotation.z = THREE.MathUtils.lerp(leftArmRef.current.rotation.z, -0.58, 0.14);
+        leftArmRef.current.rotation.y = THREE.MathUtils.lerp(leftArmRef.current.rotation.y, 0.35, 0.14);
+
+        rightArmRef.current.rotation.x = THREE.MathUtils.lerp(rightArmRef.current.rotation.x, -2.05, 0.14);
+        rightArmRef.current.rotation.z = THREE.MathUtils.lerp(rightArmRef.current.rotation.z, 0.58, 0.14);
+        rightArmRef.current.rotation.y = THREE.MathUtils.lerp(rightArmRef.current.rotation.y, -0.35, 0.14);
       } else {
-        leftEye.current.scale.y = THREE.MathUtils.lerp(leftEye.current.scale.y, 1, 0.25);
-        rightEye.current.scale.y = THREE.MathUtils.lerp(rightEye.current.scale.y, 1, 0.25);
-      }
+        leftArmRef.current.rotation.x = THREE.MathUtils.lerp(
+          leftArmRef.current.rotation.x,
+          -0.25 + Math.sin(t * 1.4) * 0.08,
+          0.1
+        );
+        leftArmRef.current.rotation.z = THREE.MathUtils.lerp(leftArmRef.current.rotation.z, 0.32, 0.1);
+        leftArmRef.current.rotation.y = THREE.MathUtils.lerp(leftArmRef.current.rotation.y, 0.1, 0.1);
 
-      if (!socialHoverRef.current && !blinkingRef.current && leftPupil.current && rightPupil.current) {
-        const [mouseX, mouseY] = mousePositionRef.current;
-        const maxPupilMove = 0.025;
-
-        leftPupil.current.position.x = THREE.MathUtils.lerp(leftPupil.current.position.x, mouseX * maxPupilMove, 0.1);
-        leftPupil.current.position.y = THREE.MathUtils.lerp(leftPupil.current.position.y, mouseY * maxPupilMove, 0.1);
-        rightPupil.current.position.x = THREE.MathUtils.lerp(rightPupil.current.position.x, mouseX * maxPupilMove, 0.1);
-        rightPupil.current.position.y = THREE.MathUtils.lerp(rightPupil.current.position.y, mouseY * maxPupilMove, 0.1);
-
-        leftEye.current.rotation.z = THREE.MathUtils.lerp(leftEye.current.rotation.z, -mouseX * 0.08, 0.06);
-        rightEye.current.rotation.z = THREE.MathUtils.lerp(rightEye.current.rotation.z, -mouseX * 0.08, 0.06);
-      }
-
-      if (leftHand.current && rightHand.current) {
-        if (socialHoverRef.current) {
-          leftHand.current.position.x = THREE.MathUtils.lerp(leftHand.current.position.x, -0.2, 0.14);
-          leftHand.current.position.y = THREE.MathUtils.lerp(leftHand.current.position.y, 0.54, 0.14);
-          leftHand.current.position.z = 0.05;
-          leftHand.current.rotation.z = THREE.MathUtils.lerp(leftHand.current.rotation.z, -0.45, 0.14);
-
-          rightHand.current.position.x = THREE.MathUtils.lerp(rightHand.current.position.x, 0.2, 0.14);
-          rightHand.current.position.y = THREE.MathUtils.lerp(rightHand.current.position.y, 0.54, 0.14);
-          rightHand.current.position.z = 0.05;
-          rightHand.current.rotation.z = THREE.MathUtils.lerp(rightHand.current.rotation.z, 0.45, 0.14);
-        } else {
-          leftHand.current.position.x = THREE.MathUtils.lerp(leftHand.current.position.x, -0.52, 0.1);
-          leftHand.current.position.y = THREE.MathUtils.lerp(leftHand.current.position.y, -0.28, 0.1);
-          leftHand.current.position.z = 0.02;
-          leftHand.current.rotation.z = THREE.MathUtils.lerp(leftHand.current.rotation.z, Math.sin(time * 0.9) * 0.12, 0.08);
-
-          rightHand.current.position.x = THREE.MathUtils.lerp(rightHand.current.position.x, 0.52, 0.1);
-          rightHand.current.position.y = THREE.MathUtils.lerp(rightHand.current.position.y, -0.28, 0.1);
-          rightHand.current.position.z = 0.02;
-          rightHand.current.rotation.z = THREE.MathUtils.lerp(rightHand.current.rotation.z, -Math.sin(time * 0.9 + 0.5) * 0.12, 0.08);
-        }
+        rightArmRef.current.rotation.x = THREE.MathUtils.lerp(
+          rightArmRef.current.rotation.x,
+          -0.55 + Math.sin(t * 2.2) * 0.18,
+          0.1
+        );
+        rightArmRef.current.rotation.z = THREE.MathUtils.lerp(rightArmRef.current.rotation.z, -0.42, 0.1);
+        rightArmRef.current.rotation.y = THREE.MathUtils.lerp(rightArmRef.current.rotation.y, -0.1, 0.1);
       }
     }
 
-    if (mouth.current) {
-      if (socialHoverRef.current) {
-        mouth.current.scale.y = THREE.MathUtils.lerp(mouth.current.scale.y, 2.2, 0.1);
-        mouth.current.scale.x = THREE.MathUtils.lerp(mouth.current.scale.x, 0.72, 0.1);
-      } else if (expressionRef.current === 'happy') {
-        mouth.current.scale.y = THREE.MathUtils.lerp(mouth.current.scale.y, 0.55, 0.08);
-        mouth.current.scale.x = THREE.MathUtils.lerp(mouth.current.scale.x, 1.45, 0.08);
-      } else if (expressionRef.current === 'surprised') {
-        mouth.current.scale.y = THREE.MathUtils.lerp(mouth.current.scale.y, 1.85, 0.08);
-        mouth.current.scale.x = THREE.MathUtils.lerp(mouth.current.scale.x, 0.85, 0.08);
-      } else {
-        mouth.current.scale.y = THREE.MathUtils.lerp(mouth.current.scale.y, 1, 0.08);
-        mouth.current.scale.x = THREE.MathUtils.lerp(mouth.current.scale.x, 1, 0.08);
-      }
+    // Mouth morphs to surprised 'O' when covering eyes
+    if (mouthRef.current) {
+      mouthRef.current.scale.x = THREE.MathUtils.lerp(mouthRef.current.scale.x, covering ? 0.55 : 1, 0.12);
+      mouthRef.current.scale.y = THREE.MathUtils.lerp(mouthRef.current.scale.y, covering ? 2.1 : 1, 0.12);
+    }
+
+    // Rotating chest ring & floating base halo
+    if (coreRingRef.current) {
+      coreRingRef.current.rotation.z = t * 0.9;
+    }
+    if (haloRef.current) {
+      haloRef.current.rotation.z = t * 0.4;
+      haloRef.current.scale.setScalar(1 + Math.sin(t * 2) * 0.04);
     }
   });
 
-  const bearBody = useMemo(() => (
-    <>
-      <mesh position={[0, -0.2, 0]}>
-        <circleGeometry args={[0.7, 32]} />
-        <meshStandardMaterial color={colors.bodyMain} metalness={0.5} roughness={0.35} emissive={colors.bodyMain} emissiveIntensity={0.14} />
-      </mesh>
-      <mesh position={[0, -0.2, -0.01]}>
-        <ringGeometry args={[0.69, 0.74, 32]} />
-        <meshBasicMaterial color={colors.bodyOutline} />
-      </mesh>
-
-      <mesh position={[0, 0.5, 0]}>
-        <circleGeometry args={[0.5, 32]} />
-        <meshStandardMaterial color={colors.bodyMain} metalness={0.5} roughness={0.35} emissive={colors.bodyMain} emissiveIntensity={0.14} />
-      </mesh>
-      <mesh position={[0, 0.5, -0.01]}>
-        <ringGeometry args={[0.49, 0.54, 32]} />
-        <meshBasicMaterial color={colors.bodyOutline} />
-      </mesh>
-
-      <mesh position={[-0.35, 0.9, -0.02]}>
-        <circleGeometry args={[0.16, 32]} />
-        <meshStandardMaterial color={colors.bodyMain} metalness={0.5} roughness={0.35} />
-      </mesh>
-      <mesh position={[0.35, 0.9, -0.02]}>
-        <circleGeometry args={[0.16, 32]} />
-        <meshStandardMaterial color={colors.bodyMain} metalness={0.5} roughness={0.35} />
-      </mesh>
-      <mesh position={[-0.35, 0.9, -0.03]}>
-        <ringGeometry args={[0.15, 0.19, 32]} />
-        <meshBasicMaterial color={colors.bodyOutline} />
-      </mesh>
-      <mesh position={[0.35, 0.9, -0.03]}>
-        <ringGeometry args={[0.15, 0.19, 32]} />
-        <meshBasicMaterial color={colors.bodyOutline} />
-      </mesh>
-      <mesh position={[-0.35, 0.9, -0.01]}>
-        <circleGeometry args={[0.095, 32]} />
-        <meshStandardMaterial color={colors.earInner} emissive={colors.earInner} emissiveIntensity={0.55} />
-      </mesh>
-      <mesh position={[0.35, 0.9, -0.01]}>
-        <circleGeometry args={[0.095, 32]} />
-        <meshStandardMaterial color={colors.earInner} emissive={colors.earInner} emissiveIntensity={0.55} />
-      </mesh>
-
-      <mesh position={[0, 0.4, 0.01]}>
-        <circleGeometry args={[0.18, 32]} />
-        <meshStandardMaterial color="#b9c7eb" metalness={0.35} roughness={0.55} />
-      </mesh>
-      <mesh position={[0, 0.4, 0]}>
-        <ringGeometry args={[0.17, 0.2, 32]} />
-        <meshBasicMaterial color={colors.bodyOutline} />
-      </mesh>
-      <mesh position={[0, 0.4, 0.02]}>
-        <circleGeometry args={[0.07, 32]} />
-        <meshStandardMaterial color={colors.nose} emissive={colors.nose} emissiveIntensity={0.65} />
-      </mesh>
-
-      <mesh position={[-0.25, -0.75, 0]}>
-        <circleGeometry args={[0.15, 32]} />
-        <meshStandardMaterial color={colors.paws} metalness={0.5} roughness={0.4} />
-      </mesh>
-      <mesh position={[0.25, -0.75, 0]}>
-        <circleGeometry args={[0.15, 32]} />
-        <meshStandardMaterial color={colors.paws} metalness={0.5} roughness={0.4} />
-      </mesh>
-      <mesh position={[-0.25, -0.75, -0.01]}>
-        <ringGeometry args={[0.14, 0.18, 32]} />
-        <meshBasicMaterial color={colors.bodyOutline} />
-      </mesh>
-      <mesh position={[0.25, -0.75, -0.01]}>
-        <ringGeometry args={[0.14, 0.18, 32]} />
-        <meshBasicMaterial color={colors.bodyOutline} />
-      </mesh>
-    </>
-  ), [colors]);
-
-  const dynamicParts = useMemo(() => (
-    <>
-      <group ref={leftEye} position={[-0.18, 0.56, 0.015]}>
-        <mesh>
-          <circleGeometry args={[0.09, 32]} />
-          <meshBasicMaterial color={colors.bodyOutline} />
-        </mesh>
-        <mesh position={[0, 0, 0.008]}>
-          <circleGeometry args={[0.072, 32]} />
-          <meshStandardMaterial color={colors.eyeWhite} emissive={colors.eyeWhite} emissiveIntensity={0.25} />
-        </mesh>
-        <mesh ref={leftPupil} position={[0, 0, 0.018]}>
-          <circleGeometry args={[0.04, 32]} />
-          <meshStandardMaterial color={colors.pupils} emissive={colors.pupils} emissiveIntensity={0.9} />
-        </mesh>
-      </group>
-
-      <group ref={rightEye} position={[0.18, 0.56, 0.015]}>
-        <mesh>
-          <circleGeometry args={[0.09, 32]} />
-          <meshBasicMaterial color={colors.bodyOutline} />
-        </mesh>
-        <mesh position={[0, 0, 0.008]}>
-          <circleGeometry args={[0.072, 32]} />
-          <meshStandardMaterial color={colors.eyeWhite} emissive={colors.eyeWhite} emissiveIntensity={0.25} />
-        </mesh>
-        <mesh ref={rightPupil} position={[0, 0, 0.018]}>
-          <circleGeometry args={[0.04, 32]} />
-          <meshStandardMaterial color={colors.pupils} emissive={colors.pupils} emissiveIntensity={0.9} />
-        </mesh>
-      </group>
-
-      <mesh ref={mouth} position={[0, 0.28, 0.02]}>
-        <planeGeometry args={[0.15, 0.045]} />
-        <meshBasicMaterial color={colors.mouth} />
-      </mesh>
-
-      <group ref={leftHand} position={[-0.52, -0.28, 0.02]}>
-        <mesh>
-          <circleGeometry args={[0.16, 32]} />
-          <meshStandardMaterial color={colors.paws} metalness={0.5} roughness={0.4} />
-        </mesh>
-        <mesh position={[0, 0, -0.01]}>
-          <ringGeometry args={[0.15, 0.19, 32]} />
-          <meshBasicMaterial color={colors.bodyOutline} />
-        </mesh>
-        <mesh position={[0, 0, 0.01]}>
-          <circleGeometry args={[0.06, 24]} />
-          <meshBasicMaterial color={colors.earInner} />
-        </mesh>
-      </group>
-
-      <group ref={rightHand} position={[0.52, -0.28, 0.02]}>
-        <mesh>
-          <circleGeometry args={[0.16, 32]} />
-          <meshStandardMaterial color={colors.paws} metalness={0.5} roughness={0.4} />
-        </mesh>
-        <mesh position={[0, 0, -0.01]}>
-          <ringGeometry args={[0.15, 0.19, 32]} />
-          <meshBasicMaterial color={colors.bodyOutline} />
-        </mesh>
-        <mesh position={[0, 0, 0.01]}>
-          <circleGeometry args={[0.06, 24]} />
-          <meshBasicMaterial color={colors.earInner} />
-        </mesh>
-      </group>
-    </>
-  ), [colors]);
-
   return (
-    <group ref={group} position={[0, -0.05, 0]} scale={1}>
-      {bearBody}
-      {dynamicParts}
-      <pointLight position={[0, 0, 1.4]} intensity={0.6} color={colors.earInner} distance={4} />
+    <group ref={rootRef} position={[0, -0.1, 0]} scale={1.06}>
+      {/* Floating glowing base ring */}
+      <mesh ref={haloRef} position={[0, -0.92, 0]} rotation={[Math.PI / 2, 0, 0]}>
+        <torusGeometry args={[0.92, 0.025, 16, 64]} />
+        <meshStandardMaterial
+          color={mats.glowCyan}
+          emissive={mats.glowCyan}
+          emissiveIntensity={1.2}
+          transparent
+          opacity={0.7}
+        />
+      </mesh>
+
+      {/* Rounded 3D Torso */}
+      <mesh position={[0, -0.28, 0]} scale={[1, 1.05, 0.88]}>
+        <sphereGeometry args={[0.64, 36, 36]} />
+        <meshPhysicalMaterial
+          color={mats.suitPrimary}
+          metalness={0.35}
+          roughness={0.28}
+          clearcoat={0.75}
+          clearcoatRoughness={0.2}
+        />
+      </mesh>
+
+      {/* Belly armor plate */}
+      <mesh position={[0, -0.32, 0.36]} scale={[1, 1.05, 0.45]}>
+        <sphereGeometry args={[0.42, 32, 32]} />
+        <meshPhysicalMaterial color={mats.suitDeep} metalness={0.45} roughness={0.32} clearcoat={0.6} />
+      </mesh>
+
+      {/* Chest arc-reactor core matching Robo */}
+      <group position={[0, -0.2, 0.56]}>
+        <mesh>
+          <cylinderGeometry args={[0.14, 0.14, 0.06, 28]} />
+          <meshStandardMaterial
+            color={mats.glowCyan}
+            emissive={mats.glowCyan}
+            emissiveIntensity={1.5}
+          />
+        </mesh>
+        <mesh ref={coreRingRef} position={[0, 0, 0.02]}>
+          <torusGeometry args={[0.18, 0.022, 12, 32]} />
+          <meshStandardMaterial
+            color={mats.trim}
+            metalness={0.85}
+            roughness={0.2}
+            emissive={mats.glowTeal}
+            emissiveIntensity={0.4}
+          />
+        </mesh>
+      </group>
+
+      {/* Collar ring */}
+      <mesh position={[0, 0.24, 0]} rotation={[Math.PI / 2, 0, 0]}>
+        <torusGeometry args={[0.38, 0.05, 16, 36]} />
+        <meshStandardMaterial color={mats.suitDeep} metalness={0.5} roughness={0.3} />
+      </mesh>
+
+      {/* Articulated 3D Left Arm (shoulder pivot) */}
+      <group ref={leftArmRef} position={[-0.6, 0.05, 0.05]}>
+        <mesh position={[0, -0.26, 0]}>
+          <capsuleGeometry args={[0.14, 0.34, 12, 24]} />
+          <meshPhysicalMaterial color={mats.suitDeep} metalness={0.35} roughness={0.32} clearcoat={0.6} />
+        </mesh>
+        {/* Glowing paw pad */}
+        <mesh position={[0, -0.46, 0.11]}>
+          <sphereGeometry args={[0.085, 20, 20]} />
+          <meshStandardMaterial color={mats.glowCyan} emissive={mats.glowCyan} emissiveIntensity={1.1} />
+        </mesh>
+      </group>
+
+      {/* Articulated 3D Right Arm (shoulder pivot) */}
+      <group ref={rightArmRef} position={[0.6, 0.05, 0.05]}>
+        <mesh position={[0, -0.26, 0]}>
+          <capsuleGeometry args={[0.14, 0.34, 12, 24]} />
+          <meshPhysicalMaterial color={mats.suitDeep} metalness={0.35} roughness={0.32} clearcoat={0.6} />
+        </mesh>
+        <mesh position={[0, -0.46, 0.11]}>
+          <sphereGeometry args={[0.085, 20, 20]} />
+          <meshStandardMaterial color={mats.glowCyan} emissive={mats.glowCyan} emissiveIntensity={1.1} />
+        </mesh>
+      </group>
+
+      {/* Seated 3D Feet */}
+      <group position={[-0.32, -0.78, 0.25]}>
+        <mesh scale={[1, 0.78, 1.25]}>
+          <sphereGeometry args={[0.19, 24, 24]} />
+          <meshPhysicalMaterial color={mats.suitDeep} metalness={0.35} roughness={0.35} clearcoat={0.5} />
+        </mesh>
+        <mesh position={[0, -0.02, 0.2]}>
+          <sphereGeometry args={[0.075, 16, 16]} />
+          <meshStandardMaterial color={mats.glowCyan} emissive={mats.glowCyan} emissiveIntensity={0.8} />
+        </mesh>
+      </group>
+
+      <group position={[0.32, -0.78, 0.25]}>
+        <mesh scale={[1, 0.78, 1.25]}>
+          <sphereGeometry args={[0.19, 24, 24]} />
+          <meshPhysicalMaterial color={mats.suitDeep} metalness={0.35} roughness={0.35} clearcoat={0.5} />
+        </mesh>
+        <mesh position={[0, -0.02, 0.2]}>
+          <sphereGeometry args={[0.075, 16, 16]} />
+          <meshStandardMaterial color={mats.glowCyan} emissive={mats.glowCyan} emissiveIntensity={0.8} />
+        </mesh>
+      </group>
+
+      {/* 3D Head Assembly (tracks cursor smoothly) */}
+      <group ref={headRef} position={[0, 0.62, 0]}>
+        {/* Main head sphere */}
+        <mesh scale={[1.08, 0.96, 0.98]}>
+          <sphereGeometry args={[0.54, 40, 40]} />
+          <meshPhysicalMaterial
+            color={mats.suitPrimary}
+            metalness={0.32}
+            roughness={0.22}
+            clearcoat={0.85}
+            clearcoatRoughness={0.14}
+          />
+        </mesh>
+
+        {/* Left 3D Ear */}
+        <group position={[-0.4, 0.44, -0.02]} rotation={[0, 0, 0.35]}>
+          <mesh scale={[1, 1, 0.72]}>
+            <sphereGeometry args={[0.18, 28, 28]} />
+            <meshPhysicalMaterial color={mats.suitPrimary} metalness={0.35} roughness={0.28} clearcoat={0.7} />
+          </mesh>
+          <mesh position={[0, 0, 0.085]}>
+            <torusGeometry args={[0.1, 0.026, 12, 24]} />
+            <meshStandardMaterial color={mats.glowCyan} emissive={mats.glowCyan} emissiveIntensity={1.1} />
+          </mesh>
+        </group>
+
+        {/* Right 3D Ear */}
+        <group position={[0.4, 0.44, -0.02]} rotation={[0, 0, -0.35]}>
+          <mesh scale={[1, 1, 0.72]}>
+            <sphereGeometry args={[0.18, 28, 28]} />
+            <meshPhysicalMaterial color={mats.suitPrimary} metalness={0.35} roughness={0.28} clearcoat={0.7} />
+          </mesh>
+          <mesh position={[0, 0, 0.085]}>
+            <torusGeometry args={[0.1, 0.026, 12, 24]} />
+            <meshStandardMaterial color={mats.glowCyan} emissive={mats.glowCyan} emissiveIntensity={1.1} />
+          </mesh>
+        </group>
+
+        {/* Curved glossy visor faceplate */}
+        <mesh position={[0, 0.04, 0.36]} scale={[1.22, 0.62, 0.56]}>
+          <sphereGeometry args={[0.32, 32, 24]} />
+          <meshPhysicalMaterial
+            color={mats.visor}
+            metalness={0.7}
+            roughness={0.08}
+            clearcoat={1}
+          />
+        </mesh>
+
+        {/* Glowing 3D Left Eye + Specular glint */}
+        <group ref={leftEyeRef} position={[-0.17, 0.08, 0.53]}>
+          <mesh scale={[1, 1.12, 0.55]}>
+            <sphereGeometry args={[0.075, 24, 24]} />
+            <meshStandardMaterial
+              color={mats.glowCyan}
+              emissive={mats.glowCyan}
+              emissiveIntensity={1.65}
+            />
+          </mesh>
+          <mesh position={[0.022, 0.026, 0.036]}>
+            <sphereGeometry args={[0.02, 12, 12]} />
+            <meshBasicMaterial color="#ffffff" />
+          </mesh>
+        </group>
+
+        {/* Glowing 3D Right Eye + Specular glint */}
+        <group ref={rightEyeRef} position={[0.17, 0.08, 0.53]}>
+          <mesh scale={[1, 1.12, 0.55]}>
+            <sphereGeometry args={[0.075, 24, 24]} />
+            <meshStandardMaterial
+              color={mats.glowCyan}
+              emissive={mats.glowCyan}
+              emissiveIntensity={1.65}
+            />
+          </mesh>
+          <mesh position={[0.022, 0.026, 0.036]}>
+            <sphereGeometry args={[0.02, 12, 12]} />
+            <meshBasicMaterial color="#ffffff" />
+          </mesh>
+        </group>
+
+        {/* 3D Snout */}
+        <mesh position={[0, -0.14, 0.45]} scale={[1.18, 0.82, 0.72]}>
+          <sphereGeometry args={[0.16, 28, 28]} />
+          <meshPhysicalMaterial color={mats.snout} metalness={0.15} roughness={0.4} clearcoat={0.5} />
+        </mesh>
+
+        {/* Glowing 3D Nose */}
+        <mesh position={[0, -0.09, 0.57]} scale={[1.2, 0.8, 0.7]}>
+          <sphereGeometry args={[0.055, 20, 20]} />
+          <meshStandardMaterial
+            color={mats.glowCyan}
+            emissive={mats.glowCyan}
+            emissiveIntensity={1.2}
+          />
+        </mesh>
+
+        {/* Cute glowing mouth */}
+        <mesh ref={mouthRef} position={[0, -0.2, 0.54]}>
+          <torusGeometry args={[0.045, 0.012, 10, 20, Math.PI]} />
+          <meshStandardMaterial
+            color={mats.visor}
+            emissive={mats.glowCyan}
+            emissiveIntensity={0.4}
+          />
+        </mesh>
+      </group>
     </group>
   );
 });

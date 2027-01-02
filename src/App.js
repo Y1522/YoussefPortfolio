@@ -1,16 +1,18 @@
-import React, { useRef, Suspense, useEffect, useState, useMemo } from 'react';
+import React, { useRef, Suspense, useEffect, useState, useMemo, useCallback } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls, Stars } from '@react-three/drei';
-import { motion, useScroll, useSpring } from 'framer-motion';
+import { motion, useScroll, useSpring, AnimatePresence } from 'framer-motion';
 import styled from 'styled-components';
 
 import Header from './components/Header';
 import Home from './components/Home';
+import OrgMarquee from './components/OrgMarquee';
 import About from './components/About';
 import Resume from './components/Resume';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import LoadingScreen from './components/LoadingScreen';
+import RobotChatbot from './components/RobotChatbot';
 
 const ScrollProgressBar = styled(motion.div)`
   position: fixed;
@@ -29,6 +31,46 @@ const MainContent = styled.main`
   z-index: 1;
 `;
 
+const FloatingChatFAB = styled(motion.button)`
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 180;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.82rem 1.25rem;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 171, 250, 0.48);
+  background: rgba(11, 16, 38, 0.9);
+  backdrop-filter: blur(16px);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5), 0 0 24px rgba(145, 94, 255, 0.3);
+
+  &:hover {
+    border-color: rgba(145, 94, 255, 0.7);
+    background: linear-gradient(120deg, rgba(145, 94, 255, 0.5), rgba(0, 171, 250, 0.4));
+  }
+
+  .pulse {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #2dd4bf;
+  }
+
+  @media (max-width: 520px) {
+    right: 1rem;
+    bottom: 1rem;
+    padding: 0.72rem 1rem;
+    font-size: 0.84rem;
+  }
+`;
+
 function App() {
   const homeRef = useRef(null);
   const aboutRef = useRef(null);
@@ -38,6 +80,9 @@ function App() {
   const [showLoader, setShowLoader] = useState(true);
   const [activeSection, setActiveSection] = useState('home');
   const [resumeTab, setResumeTab] = useState('experience');
+  const [chatOpen, setChatOpen] = useState(false);
+  const [chatPersona, setChatPersona] = useState('robo');
+  const [showFAB, setShowFAB] = useState(false);
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -60,13 +105,16 @@ function App() {
 
   useEffect(() => {
     document.body.style.backgroundColor = backgroundColor;
-
     const loadTimer = setTimeout(() => setIsLoaded(true), 250);
     const loaderTimer = setTimeout(() => setShowLoader(false), 1850);
+
+    const onScroll = () => setShowFAB(window.scrollY > 460);
+    window.addEventListener('scroll', onScroll, { passive: true });
 
     return () => {
       clearTimeout(loadTimer);
       clearTimeout(loaderTimer);
+      window.removeEventListener('scroll', onScroll);
     };
   }, [backgroundColor]);
 
@@ -95,11 +143,25 @@ function App() {
     return () => observer.disconnect();
   }, []);
 
-  const scrollToSection = (ref) => {
+  const scrollToSection = useCallback((ref) => {
     if (ref && ref.current) {
       ref.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-  };
+  }, []);
+
+  const openChat = useCallback((persona = 'robo') => {
+    setChatPersona(persona);
+    setChatOpen(true);
+  }, []);
+
+  const handleChatNavigate = useCallback((target) => {
+    if (target === 'contact') {
+      scrollToSection(contactRef);
+    } else if (['experience', 'projects', 'education', 'skills'].includes(target)) {
+      setResumeTab(target);
+      scrollToSection(resumeRef);
+    }
+  }, [scrollToSection]);
 
   return (
     <div className="app">
@@ -169,20 +231,14 @@ function App() {
               scrollToSection(resumeRef);
             }}
             onContactClick={() => scrollToSection(contactRef)}
+            onOpenChat={() => openChat('robo')}
           />
         </div>
 
+        <OrgMarquee />
+
         <div ref={aboutRef}>
-          <About
-            onNavigate={(target) => {
-              if (target === 'contact') {
-                scrollToSection(contactRef);
-              } else if (['experience', 'projects', 'education', 'skills'].includes(target)) {
-                setResumeTab(target);
-                scrollToSection(resumeRef);
-              }
-            }}
-          />
+          <About onOpenChat={openChat} />
         </div>
 
         <div ref={resumeRef}>
@@ -190,7 +246,7 @@ function App() {
         </div>
 
         <div ref={contactRef}>
-          <Contact />
+          <Contact onOpenChat={openChat} />
         </div>
       </MainContent>
 
@@ -199,6 +255,30 @@ function App() {
         onAboutClick={() => scrollToSection(aboutRef)}
         onResumeClick={() => scrollToSection(resumeRef)}
         onContactClick={() => scrollToSection(contactRef)}
+      />
+
+      <AnimatePresence>
+        {showFAB && !chatOpen && (
+          <FloatingChatFAB
+            onClick={() => openChat(activeSection === 'contact' ? 'beary' : 'robo')}
+            initial={{ opacity: 0, y: 18, scale: 0.9 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 18, scale: 0.9 }}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            aria-label="Ask Youssef's AI assistant"
+          >
+            <span className="pulse" />
+            <span>{activeSection === 'contact' ? '🐻 Ask Beary' : '🤖 Ask AI'}</span>
+          </FloatingChatFAB>
+        )}
+      </AnimatePresence>
+
+      <RobotChatbot
+        isOpen={chatOpen}
+        persona={chatPersona}
+        onClose={() => setChatOpen(false)}
+        onNavigate={handleChatNavigate}
       />
     </div>
   );
